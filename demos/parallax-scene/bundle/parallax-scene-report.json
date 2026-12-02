@@ -1,0 +1,129 @@
+{
+ "spec": "spine-parts-scene-report/1",
+ "scene": "take3-orbit-r2.scene.json",
+ "canvas": {
+  "width": 1744,
+  "height": 981
+ },
+ "rig_name": "figure",
+ "pack_mode": {
+  "page_edges": "free",
+  "pack_shape": "polygon"
+ },
+ "plate": null,
+ "plates": [
+  {
+   "name": "background",
+   "image": "inputs/background-source.png",
+   "provenance": "observed",
+   "note": null,
+   "at": [
+    -88,
+    -99
+   ],
+   "opaque_backdrop": true,
+   "bone": "background",
+   "slot": "background",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "1933a7d32c9228d77de86f5eccb4913128853a7c1b6d059e3d97199acadcb590",
+   "judged_by": "nothing"
+  },
+  {
+   "name": "tables",
+   "image": "inputs/foreground-source.png",
+   "provenance": "observed",
+   "note": null,
+   "at": [
+    -88,
+    -99
+   ],
+   "opaque_backdrop": false,
+   "bone": "tables",
+   "slot": "tables",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "41e4241a788067bbd29bf8f44bc7be607aa0c497dd20aa6bf8170d5317189dd7",
+   "judged_by": "nothing"
+  }
+ ],
+ "characters": [
+  {
+   "id": "figure",
+   "build": "derived/rig/rect-v2-eyes-v21",
+   "offset": [
+    -88,
+    -99
+   ],
+   "rig_size": [
+    1920,
+    1080
+   ],
+   "rig_scale": 1,
+   "bounds": [
+    446,
+    28,
+    1292,
+    981
+   ],
+   "shift": [
+    0,
+    0
+   ],
+   "shifted": {
+    "bones": [
+     "figure:hip_ctl",
+     "figure:yaw_dial",
+     "figure:pitch_dial",
+     "figure:body_dial"
+    ],
+    "root_regions": [],
+    "root_weights": 0
+   },
+   "bones": 58,
+   "slots": 22,
+   "tracks": 8,
+   "constraints": 38,
+   "idle_duration": 8
+  }
+ ],
+ "order": {
+  "declared": [
+   "background",
+   "tables",
+   "figure"
+  ],
+  "slots": [
+   "background",
+   "tables",
+   "figure:hair_back",
+   "figure:neck",
+   "figure:topwear",
+   "figure:bottomwear",
+   "figure:handwear_r",
+   "figure:handwear_l",
+   "figure:earring",
+   "figure:hairpin",
+   "figure:eyewhite_r",
+   "figure:eyewhite_l",
+   "figure:ear_l",
+   "figure:ear_r",
+   "figure:face",
+   "figure:nose",
+   "figure:mouth",
+   "figure:brow_r",
+   "figure:brow_l",
+   "figure:hair_front",
+   "figure:iris_r",
+   "figure:iris_l",
+   "figure:lash_r",
+   "figure:lash_l"
+  ],
+  "judged_by": "nothing"
+ },
+ "idle_duration": 8
+}
