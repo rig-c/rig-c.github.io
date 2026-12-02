@@ -1,0 +1,105 @@
+skeleton.png
+size: 1928, 1958
+filter: Linear, Linear
+pma: false
+figure.bottomwear
+bounds: 860, 1086, 405, 625
+offsets: 0, 0, 405, 625
+rotate: 0
+figure.brow_l
+bounds: 511, 1086, 34, 15
+offsets: 0, 0, 34, 15
+rotate: 0
+figure.brow_r
+bounds: 1453, 1086, 46, 18
+offsets: 0, 0, 46, 18
+rotate: 0
+figure.ear_l
+bounds: 864, 1086, 28, 44
+offsets: 0, 0, 28, 44
+rotate: 0
+figure.ear_r
+bounds: 1898, 1086, 27, 45
+offsets: 0, 0, 27, 45
+rotate: 0
+figure.earring
+bounds: 733, 1230, 127, 32
+offsets: 0, 0, 127, 32
+rotate: 0
+figure.eyewhite_l
+bounds: 1421, 1188, 34, 22
+offsets: 0, 0, 34, 22
+rotate: 0
+figure.eyewhite_r
+bounds: 511, 1105, 33, 21
+offsets: 0, 0, 33, 21
+rotate: 0
+figure.face
+bounds: 619, 1270, 112, 131
+offsets: 0, 0, 112, 131
+rotate: 0
+figure.hair_back
+bounds: 2, 1086, 854, 870
+offsets: 0, 0, 854, 870
+rotate: 0
+figure.hair_front
+bounds: 1711, 1086, 215, 321
+offsets: 0, 0, 215, 321
+rotate: 0
+figure.hairpin
+bounds: 1509, 1060, 223, 155
+offsets: 0, 0, 223, 155
+rotate: 0
+figure.handwear_l
+bounds: 1261, 1086, 244, 531
+offsets: 0, 0, 244, 531
+rotate: 0
+figure.handwear_r
+bounds: 1473, 1350, 241, 530
+offsets: 0, 0, 241, 530
+rotate: 0
+figure.iris_l
+bounds: 1721, 1086, 32, 20
+offsets: 0, 0, 32, 20
+rotate: 0
+figure.iris_r
+bounds: 1898, 1246, 28, 22
+offsets: 0, 0, 28, 22
+rotate: 0
+figure.lash_l
+bounds: 1499, 1326, 47, 21
+offsets: 0, 0, 47, 21
+rotate: 0
+figure.lash_r
+bounds: 1473, 1351, 44, 18
+offsets: 0, 0, 44, 18
+rotate: 0
+figure.mouth
+bounds: 1370, 1086, 22, 11
+offsets: 0, 0, 22, 11
+rotate: 0
+figure.neck
+bounds: 1396, 1086, 54, 98
+offsets: 0, 0, 54, 98
+rotate: 0
+figure.nose
+bounds: 549, 1086, 11, 12
+offsets: 0, 0, 11, 12
+rotate: 0
+figure.topwear
+bounds: 468, 1086, 416, 571
+offsets: 0, 0, 416, 571
+rotate: 0
+scene-plate.0
+bounds: 2, 2, 1920, 1080
+offsets: 0, 0, 1920, 1080
+rotate: 0
+
+skeleton2.png
+size: 1924, 1084
+filter: Linear, Linear
+pma: false
+scene-plate.1
+bounds: 2, 2, 1920, 1080
+offsets: 0, 0, 1920, 1080
+rotate: 0
