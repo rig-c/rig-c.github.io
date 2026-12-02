@@ -1,0 +1,101 @@
+skeleton.png
+size: 1932, 2048
+filter: Linear, Linear
+pma: false
+action.bottomwear
+bounds: 769, 1699, 686, 346
+offsets: 0, 0, 686, 346
+rotate: 0
+action.brow_l
+bounds: 2, 2, 101, 69
+offsets: 0, 0, 101, 69
+rotate: 0
+action.brow_r
+bounds: 2, 442, 104, 72
+offsets: 0, 0, 104, 72
+rotate: 0
+action.coat_front
+bounds: 2, 2, 1928, 609
+offsets: 0, 0, 1928, 609
+rotate: 0
+action.eyewhite_l
+bounds: 2, 554, 77, 57
+offsets: 0, 0, 77, 57
+rotate: 0
+action.eyewhite_r
+bounds: 402, 554, 79, 55
+offsets: 0, 0, 79, 55
+rotate: 0
+action.face
+bounds: 1459, 1699, 300, 332
+offsets: 0, 0, 300, 332
+rotate: 0
+action.grip
+bounds: 268, 1883, 93, 156
+offsets: 0, 0, 93, 156
+rotate: 0
+action.handwear_l
+bounds: 2, 1699, 763, 282
+offsets: 0, 0, 763, 282
+rotate: 0
+action.iris_l
+bounds: 83, 554, 54, 54
+offsets: 0, 0, 54, 54
+rotate: 0
+action.iris_r
+bounds: 367, 194, 62, 54
+offsets: 0, 0, 62, 54
+rotate: 0
+action.lash_l
+bounds: 365, 1971, 107, 75
+offsets: 0, 0, 107, 75
+rotate: 0
+action.lash_r
+bounds: 122, 1971, 119, 72
+offsets: 0, 0, 119, 72
+rotate: 0
+action.legwear
+bounds: 511, 482, 228, 117
+offsets: 0, 0, 228, 117
+rotate: 0
+action.mouth
+bounds: 2, 1699, 107, 47
+offsets: 0, 0, 107, 47
+rotate: 0
+action.nose
+bounds: 110, 482, 28, 48
+offsets: 0, 0, 28, 48
+rotate: 0
+scene-plate.0
+bounds: 2, 615, 1920, 1080
+offsets: 0, 0, 1920, 1080
+rotate: 0
+
+skeleton2.png
+size: 1778, 1643
+filter: Linear, Linear
+pma: false
+action.coat_back
+bounds: 2, 2, 1774, 394
+offsets: 0, 0, 1774, 394
+rotate: 0
+action.hair_back
+bounds: 150, 330, 1127, 688
+offsets: 0, 0, 1127, 688
+rotate: 0
+action.hair_front
+bounds: 660, 1018, 645, 623
+offsets: 0, 0, 645, 623
+rotate: 0
+action.handwear_r
+bounds: 1309, 298, 338, 532
+offsets: 0, 0, 338, 532
+rotate: 0
+action.objects
+bounds: 2, 954, 654, 613
+offsets: 0, 0, 654, 613
+rotate: 0
+action.topwear
+bounds: 1306, 833, 393, 454
+offsets: 0, 0, 393, 454
+rotate: 0

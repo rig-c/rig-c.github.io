@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "entrypoint": "@rig-c/play/composed-take",
+  "export": "mountComposedTake",
+  "bundler": {
+    "name": "bun",
+    "version": "1.4.4",
+    "target": "browser",
+    "format": "esm",
+    "minify": true
+  },
+  "packages": [
+    {
+      "name": "@rig-c/play",
+      "version": "1.31.1",
+      "spec": "@rig-c/play@1.31.1",
+      "integrity": "sha512-HXHbIZtm2/vJN3Qdyw/TwxrujAMw/uRs16YGKncSogDH2gv1+cFnhf+2mEbxH9jKnnsrI/zJ1fmco9sjpXDK/w==",
+      "shasum": "e4e5bed60edce866fc1118fb4966ff451b415930",
+      "tarball": "https://registry.npmjs.org/@rig-c/play/-/play-1.31.1.tgz"
+    }
+  ],
+  "runtimeInputs": [
+    {
+      "path": "dist/composed-take.js",
+      "bytes": 124654,
+      "sha256": "80a906fa7c5486d4aea639a413dab7d8877f73a8dee5de7c1d6be764b88a23f4"
+    },
+    {
+      "path": "dist/_play-runtime.js",
+      "bytes": 651309,
+      "sha256": "d6856916773c2b69d210d49dd58f5983ce69cbb3fc025ff73770fccdbec6bc94"
+    }
+  ]
+}
