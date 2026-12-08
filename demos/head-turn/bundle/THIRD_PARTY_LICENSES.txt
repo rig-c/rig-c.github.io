@@ -27,7 +27,7 @@ SOFTWARE.
 
 
 
-@pixi/colord 2.9.6 — MIT
+colord 2.14.1 — MIT
 Upstream license: https://raw.githubusercontent.com/omgovich/colord/master/LICENSE.md
 MIT License
 
@@ -149,7 +149,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
-pixi.js 8.22.0 — MIT
+pixi.js 8.23.0 — MIT
 The MIT License
 
 Copyright (c) 2013-2023 Mathew Groves, Chad Engler

@@ -13,8 +13,8 @@ export const HEAD_TURN_PAGE_README_REL = 'demos/head-turn/README.md';
 export const HEAD_TURN_APP_REL = 'demos/head-turn/bundle/app.js';
 export const HEAD_TURN_README_REL = 'demos/head-turn/bundle/README.md';
 
-// Approved eleven-file published-stack bundle inventory (@rig-c/parts 1.75.0, @rig-c/pose 1.4.0, @rig-c/play 1.21.0, @rig-c/pixi 0.1.5, rig-c 2.79.0, pixi.js 8.22.0).
-export const HEAD_TURN_BUNDLE_SHA256 = 'eeae9aabdd9937769826fd7b1b6804ac2fe63f32c7846514f45c57c2b53361e7';
+// Approved eleven-file published-stack bundle inventory (@rig-c/parts 2.81.0, @rig-c/pose 1.7.0, @rig-c/play 1.32.0, @rig-c/pixi 0.2.0, rig-c 3.13.0, pixi.js 8.23.0).
+export const HEAD_TURN_BUNDLE_SHA256 = '6e1d04e18cbd368740ad072b830feeb47c2653b901d5e51922faf54d53e99a60';
 // Preserved ten-file GPU displacement prototype inventory at demos/head-turn/prototype/.
 export const HEAD_TURN_PROTOTYPE_SHA256 = 'fb7bc15b188ed8f29a931067df44a4c3cdb61ba3f114c706722eee73c8a6c2fc';
 

@@ -4,51 +4,51 @@
   "packages": [
     {
       "name": "@rig-c/parts",
-      "version": "1.75.0",
-      "spec": "@rig-c/parts@1.75.0",
-      "integrity": "sha512-svM0Pc80MR68fhlSHof+158iBnxCTxaT7MvkBAA/e7BiXz9o1IWdYDgo1xU415M5JJuddE9UhkdvwYfFtQibmg==",
-      "shasum": "8c7505a7c16761ed25b379c3af30b3b077b29b14",
-      "tarball": "https://registry.npmjs.org/@rig-c/parts/-/parts-1.75.0.tgz"
+      "version": "2.81.0",
+      "spec": "@rig-c/parts@2.81.0",
+      "integrity": "sha512-Bopn8i/Hajw20417hzU54TuhWaUBvg+X6YiusbDmXoS0fV2v0zA+RZzV2NmKa84pNMZ1y4kvntXolbZdPLEIog==",
+      "shasum": "2db250887e822601bb6abc789de7cc557d981536",
+      "tarball": "https://registry.npmjs.org/@rig-c/parts/-/parts-2.81.0.tgz"
     },
     {
       "name": "@rig-c/pose",
-      "version": "1.4.0",
-      "spec": "@rig-c/pose@1.4.0",
-      "integrity": "sha512-X94O5iwofgutMDR7r3yzumcriqRfLV/iEDU+diGuFXQQ8TQcN9eeCHWoDpRfyXDj5CjMQfwtUK7PM1pCDUGFSw==",
-      "shasum": "c541d0edf4a683215216f3a378f55d1a9915358d",
-      "tarball": "https://registry.npmjs.org/@rig-c/pose/-/pose-1.4.0.tgz"
+      "version": "1.7.0",
+      "spec": "@rig-c/pose@1.7.0",
+      "integrity": "sha512-xOavkB+Qqid0re7iw8MAs2HKiXSXL9Xtdqwdaduf0oXVHKnTAazXCARx6GMcb9rMRyX1QGUipiWKJ/2J1pY8Lg==",
+      "shasum": "7a2bb5e7dbc14ec60eff1dd06fa22c727b23f4fe",
+      "tarball": "https://registry.npmjs.org/@rig-c/pose/-/pose-1.7.0.tgz"
     },
     {
       "name": "@rig-c/play",
-      "version": "1.21.0",
-      "spec": "@rig-c/play@1.21.0",
-      "integrity": "sha512-yLtnRiXbb+fWvKaTHZLpND3H4G6EA50VhN8lHMM3hVU82+hv3PwQy5TPXxJRQFjWvl7SyT+VXrcVipoU7uKP4g==",
-      "shasum": "b033b506ed017df8bedca986517b796dd8ecff66",
-      "tarball": "https://registry.npmjs.org/@rig-c/play/-/play-1.21.0.tgz"
+      "version": "1.32.0",
+      "spec": "@rig-c/play@1.32.0",
+      "integrity": "sha512-JM/JyZ8ytThNIqWfhIMwe0tQSrAEI+/SWRCav45MD2iRp5kzeiKz+CGbBLgT1xaGsHcRGl/GR/BFpMt9X8wqwA==",
+      "shasum": "75b7428ecd86d3b109e1b318bf3b038aa2b80092",
+      "tarball": "https://registry.npmjs.org/@rig-c/play/-/play-1.32.0.tgz"
     },
     {
       "name": "@rig-c/pixi",
-      "version": "0.1.5",
-      "spec": "@rig-c/pixi@0.1.5",
-      "integrity": "sha512-aRD9jItQ+Ka0zgKvMx+1LIxxTTbYHFN/mfujLQfQl/wWro9zOBPKngnQHrWEW3ELK8l89rLmHes1NmgaIpu1Lg==",
-      "shasum": "8ce86930331a782e5290dd7d16e2e1fb03c3ef50",
-      "tarball": "https://registry.npmjs.org/@rig-c/pixi/-/pixi-0.1.5.tgz"
+      "version": "0.2.0",
+      "spec": "@rig-c/pixi@0.2.0",
+      "integrity": "sha512-//iAFMm+FzYfbDmjGWHAsNBDtGDEuqEbPgV3HaJ1ZYBnj3HpJG8B/2jIDVX3UAMkh5DEYcv8AAzW8VMwUwDWNg==",
+      "shasum": "8f651c4ab5516fa7f7f22be4640dd06931f4616b",
+      "tarball": "https://registry.npmjs.org/@rig-c/pixi/-/pixi-0.2.0.tgz"
     },
     {
       "name": "rig-c",
-      "version": "2.79.0",
-      "spec": "rig-c@2.79.0",
-      "integrity": "sha512-9gq2toQPurwg2wA5laK7FRRnbE4qmveCxXBwJhEPX5f7eB1A7AMOTVD/Ly9AnXjfkvDqVfAdbyN4CDA0pgOX1Q==",
-      "shasum": "a4f69f43b309678b9ad5cc76d5b604abdb6027ff",
-      "tarball": "https://registry.npmjs.org/rig-c/-/rig-c-2.79.0.tgz"
+      "version": "3.13.0",
+      "spec": "rig-c@3.13.0",
+      "integrity": "sha512-a3W/wfmfJ6JTaFeWJZDyl69kADfHlLys5HKCLonO0srbuE5aOh1qiCGKKTnjGuWWVZCjIb1fMg/JNWI4MfdTTw==",
+      "shasum": "fe56dcaa9095f424a2a1fa18669afc567a40823f",
+      "tarball": "https://registry.npmjs.org/rig-c/-/rig-c-3.13.0.tgz"
     },
     {
       "name": "pixi.js",
-      "version": "8.22.0",
-      "spec": "pixi.js@8.22.0",
-      "integrity": "sha512-QbTANHMZ751MIjLiLSUSM8a7LNMWwMIf0KbRCqlW+SPS9hNLfSVS+cl1O2SEp9g1K/wyLzj/OJHv+1TUfiPr/w==",
-      "shasum": "ca8a71f3a9a6f4a55da804820ee81289b8393163",
-      "tarball": "https://registry.npmjs.org/pixi.js/-/pixi.js-8.22.0.tgz"
+      "version": "8.23.0",
+      "spec": "pixi.js@8.23.0",
+      "integrity": "sha512-RkWSwo+mAR0d7MKnJ20IjKkWGPdFh1C0adBRYYLa+SGdxTfbrr6RnQyZZRwjBaG/bDAIQqgBcTBbiNsN6iKFVQ==",
+      "shasum": "823affe47d320f02769e687a4c36bf0e667624ca",
+      "tarball": "https://registry.npmjs.org/pixi.js/-/pixi.js-8.23.0.tgz"
     }
   ]
 }
