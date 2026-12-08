@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "sha256": "eeae9aabdd9937769826fd7b1b6804ac2fe63f32c7846514f45c57c2b53361e7",
+  "sha256": "6e1d04e18cbd368740ad072b830feeb47c2653b901d5e51922faf54d53e99a60",
   "files": [
     {
       "path": "README.md",
-      "bytes": 2153,
-      "sha256": "1b65eb498f87d374752d7400532a28da86deb10a1004484c328ff54982618fbb"
+      "bytes": 2305,
+      "sha256": "9962f534ab60cca5fb01df3ee2a3e8ca2e075bb70836835e7e5c02a8f4fa27e0"
     },
     {
       "path": "THIRD_PARTY_LICENSES.txt",
-      "bytes": 7641,
-      "sha256": "f421a8fa897ab51c0ca14380cf7f52db136d5e52af3ccf571389c3681b861071"
+      "bytes": 7636,
+      "sha256": "d54dd896342fe4b1a9d0bb05adb0dccf2506713caa1be0759d9985b73cd421de"
     },
     {
       "path": "app.js",
@@ -34,28 +34,28 @@
     },
     {
       "path": "runtime.js",
-      "bytes": 900848,
-      "sha256": "84228edc7a9efee1d5b9d486a9ebfe0988c2feaa82fafc076d58769201fc7595"
+      "bytes": 919678,
+      "sha256": "4b6dccb6833b3cdf8333d680e97cd5b8db65a5a1a65269f55eb3a3b9c4905154"
     },
     {
       "path": "skeleton.atlas",
-      "bytes": 1325,
-      "sha256": "58c6af37f73089f4efd5984fa22852f0e7ea3e590287a1a286fcad8f1dfc2f95"
+      "bytes": 1326,
+      "sha256": "06ebf8cd243ce05ec61253414009da9d7f6d7ad81c4f31330e8a749d72e5063e"
     },
     {
       "path": "skeleton.json",
-      "bytes": 1731404,
-      "sha256": "41de4dc75bf3f814d33ad836a83007ba4a56a21dc2596e607cb21bfb25181eac"
+      "bytes": 1724724,
+      "sha256": "5a806bda1fccf7f3ca5706e076e3863aac1059f8f25663b0f325782bacea07ce"
     },
     {
       "path": "skeleton.model.json",
-      "bytes": 2350956,
-      "sha256": "7e8d2b1b2abf96ef615e7cfb185c7efc6b59e84356c2a4fc2325695822f191c3"
+      "bytes": 2349873,
+      "sha256": "a43c3490d5827b45c88dc559f747560a38fcd585f41a74536e3d1b34a6444bee"
     },
     {
       "path": "skeleton.png",
-      "bytes": 1792284,
-      "sha256": "8e81f3b3829c98ac77bbc7b0a7017f7f8e86f141d0d4f8b88819957ff48eaef8"
+      "bytes": 1787122,
+      "sha256": "fba01522044a8ba38351c1167bdb3d873177771b3648368a884430d484ec97ef"
     }
   ]
 }

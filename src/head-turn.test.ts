@@ -86,12 +86,12 @@ describe('verifyHeadTurnDemo & verifyHeadTurnBundle', () => {
       fs.readFileSync(path.join(ROOT_DIR, HEAD_TURN_PACKAGE_MANIFEST_REL), 'utf-8'),
     ) as { packages: Array<{ name: string; version: string; integrity: string }> };
     const byName = new Map(pkgManifest.packages.map((p) => [p.name, p]));
-    expect(byName.get('@rig-c/parts')?.version).toBe('1.75.0');
-    expect(byName.get('@rig-c/pose')?.version).toBe('1.4.0');
-    expect(byName.get('@rig-c/play')?.version).toBe('1.21.0');
-    expect(byName.get('@rig-c/pixi')?.version).toBe('0.1.5');
-    expect(byName.get('rig-c')?.version).toBe('2.79.0');
-    expect(byName.get('pixi.js')?.version).toBe('8.22.0');
+    expect(byName.get('@rig-c/parts')?.version).toBe('2.81.0');
+    expect(byName.get('@rig-c/pose')?.version).toBe('1.7.0');
+    expect(byName.get('@rig-c/play')?.version).toBe('1.32.0');
+    expect(byName.get('@rig-c/pixi')?.version).toBe('0.2.0');
+    expect(byName.get('rig-c')?.version).toBe('3.13.0');
+    expect(byName.get('pixi.js')?.version).toBe('8.23.0');
 
     // Bar 3 & Bar 5: Verify compiled skeleton.json slider bounds and pure depth × view change (no rigid 2D spin)
     const skel = JSON.parse(
@@ -188,7 +188,9 @@ describe('verifyHeadTurnDemo & verifyHeadTurnBundle', () => {
       .flatMap((track: { model: { members?: Array<{ member: string; depth: number }> } }) =>
         (track.model.members ?? []).filter((member) => member.member === 'neck_unit').map((member) => member.depth));
     expect(depths).toHaveLength(4);
-    expect([...new Set(depths)]).toEqual([31.7338]);
+    // config.turn.body.unitDepths.neck stays 31.7338. @rig-c/parts 2.x records the effective body depth,
+    // pivot + (unitDepth - body surface zRef) (src/turn.ts), which is 20.382 in this build.
+    expect([...new Set(depths)]).toEqual([20.382]);
   });
 
   test('unit ears share depth translation and reverse together across opposite turn extremes', () => {
