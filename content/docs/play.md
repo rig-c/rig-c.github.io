@@ -85,7 +85,7 @@ const take = await mountComposedTake(viewport, {
 
 `camera` is `'fixed'` (the default: the authored view), `'pan'` (every plate moves together) or `'parallax'` (the plates move by different amounts). With the last two the pointer moves the camera, and the backdrop has to be larger than the stage: if it cannot cover the movement, the take stays fixed and `take.refusal` says why. Give it the `scene.json` that [`rig-parts compose`](/docs/parts/#several-characters-in-one-scene) writes as `sceneReportUrl`, and it also plays the camera keyed in that scene.
 
-Options, defaults and refusal codes: [Mounting a composed take](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#mounting-a-composed-take).
+Two live examples: the [pointer scene](/demos/pointer-scene/) and the [parallax scene](/demos/parallax-scene/). Options, defaults and refusal codes: [Mounting a composed take](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#mounting-a-composed-take).
 
 ## Install
 
@@ -127,6 +127,7 @@ From [REFERENCE.md §Status](https://github.com/rig-c/play/blob/main/docs/REFERE
 - six Limits bullets rechecked against @rig-c/play 1.21.1 (npm gitHead = main 7f84c22f1fb8dacbf8db4aa1333efa3fbac6120a, 2026-10-30): docs/REFERENCE.md Status (production, practical scenario, mode cost, tint and clipping caveats); docs/MIGRATION.md No counterpart in 1.0.0 (model input, no load scale, no per-slot API); README Why (Spine export refused). Older line references below document the original 1.12.0 page/recording.
 - live player picks: the 20 Family rigs = rig-c/examples@c239b09 family/ (same pin as /examples/), each with one animation `idle` (skeleton.model.json animations); sizes measured on jsDelivr: skeleton.png 1.19–2.00 MB + model ~0.09 MB compressed
 - live player: @rig-c/play 1.12.0 from jsDelivr; Character 1 office model assets/rigs/character-1-swing = the Pose case's swing-build (Character 1 rig @examples c239b09 + retargeted cup swing; rig-c 2.61.0, @rig-c/pose 0.35.0)
+- composed takes, live examples: demos/pointer-scene and demos/parallax-scene, both mountComposedTake from @rig-c/play 1.31.1 (their package-manifest.json); links added 2026-12-23, rig-c.github.io#171
 - minimal page: rig-c/play README "A minimal page" (lines 301-326), style attribute only in the sample code
 - mode switch / meshBackendActive / pause / bone / posedFrame: dist/player.d.ts, DomRenderer.d.ts 1.12.0
 

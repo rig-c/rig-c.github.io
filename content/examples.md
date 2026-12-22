@@ -44,6 +44,15 @@ Select `idle` (`1.67 s`), `walk` (`1.00 s`), `run` (`0.67 s`), `jump` (`1.33 s`)
 
 Limit: v2 keeps the nine human animations only, dropping Spineboy's `hoverboard` and `portal` clips (27 prop/effect bones, 26 slots and 4 board constraints), leaving 8 muzzle/crosshair slots unattached and `aim` as a `0.0000 s` static pose with no slider.
 
+### Two scenes that follow the pointer
+
+Each scene is a [composed take](/docs/play/#composed-takes): a rigged character and painted plates on one stage, playing on its own until the pointer arrives. They run `@rig-c/play` 1.31.1 on pages of their own and need JavaScript. The pointer scene is about 14 MB and the parallax scene about 10 MB before transfer compression.
+
+<div class="compare">
+  <figure><a href="/demos/pointer-scene/" aria-label="Open the pointer scene"><img src="/assets/demos/pointer-scene.jpg" alt="Still from the pointer scene demo: a rigged character in front of a painted background, with a view that follows the pointer" width="1744" height="981" loading="lazy"></a><figcaption><a href="/demos/pointer-scene/">Pointer scene</a> — move across the picture to steer the view; move away and the scene plays on.</figcaption></figure>
+  <figure><a href="/demos/parallax-scene/" aria-label="Open the parallax scene"><img src="/assets/demos/parallax-scene.jpg" alt="Still from the parallax scene demo: a rigged character between painted layers that follow the pointer in depth" width="1744" height="981" loading="lazy"></a><figcaption><a href="/demos/parallax-scene/">Parallax scene</a> — move over the picture and the layers follow in depth.</figcaption></figure>
+</div>
+
 ## 3. Open the sources and rebuild
 
 ### The Family suite — 5 characters × 4 outfits (20 rigs, 396 parts)
@@ -121,5 +130,7 @@ The demo above is a separate, precompiled implementation with its own pointer an
 - demo mechanics read directly from bundle/app.js draw(): sx=sin(x*15deg), sy=sin(y*12deg); base + basis*depth shift + common pivot + gaze, no rigid xyz rotation or cosine narrowing. Original snapshot unchanged.
 - head-turn preview: demos/head-turn (approved bundle, tree 46477ab4), poster assets/head-turn-yaw15.png, rig-c.github.io#79
 - how it is made: rig-c/parts#763 accepted v4 behaviour + plan comment 6406395097 (delta = Z*sin(view), pivot 55 / 0..100, eye/nose/ear units, gaze in aperture, fringe on face, rear counter 10%); 224,144 triangles from the bundle README/handoff; depth map estimated from the look atlas; dials-not-pointer ruling #763 comment 6406405223
+- two scenes (2026-12-23, rig-c.github.io#171): Play 1.31.1 = demos/{pointer,parallax}-scene/package-manifest.json; sizes = runtime.js + model JSON + two PNG pages + scene report on disk: pointer 14,138,836 B, parallax 10,036,929 B (the page requests no .atlas or .spine.json; it requests the model twice, counted once)
+- assets/demos/{pointer,parallax}-scene.jpg: canvas of each demo page at 1744x981 (Playwright Chromium, viewport 1280x800, device scale 1744/810, pointer at the canvas centre, 40 virtual frames of 50 ms after data-ready), trimmed from 1745x982, JPEG quality 0.8
 - rigboy-preview.webp: scripts/play-capture-webp.ts on rig-c/examples@97f34f352a720e4830c94cc1150d4f69505f9e14 rigboy/v2/build/* with @rig-c/play@1.22.1, --anim idle,walk,run,jump,shoot,aim,idle-turn,run-to-idle,death --fps 12 --frames 130 --no-poster (502x640, scale 0.53719)
 -->
