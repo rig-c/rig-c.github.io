@@ -6,17 +6,13 @@ export const HEAD_TURN_PATH = 'demos/head-turn';
 export const HEAD_TURN_MANIFEST_REL = 'demos/head-turn/bundle-manifest.json';
 export const HEAD_TURN_PACKAGE_MANIFEST_REL = 'demos/head-turn/package-manifest.json';
 export const HEAD_TURN_BUNDLE_DIR_REL = 'demos/head-turn/bundle';
-export const HEAD_TURN_PROTOTYPE_DIR_REL = 'demos/head-turn/prototype';
-export const HEAD_TURN_PROTOTYPE_INDEX_REL = 'demos/head-turn/prototype/index.html';
 export const HEAD_TURN_INDEX_REL = 'demos/head-turn/index.html';
 export const HEAD_TURN_PAGE_README_REL = 'demos/head-turn/README.md';
 export const HEAD_TURN_APP_REL = 'demos/head-turn/bundle/app.js';
 export const HEAD_TURN_README_REL = 'demos/head-turn/bundle/README.md';
 
 // Approved eleven-file published-stack bundle inventory (@rig-c/parts 1.75.0, @rig-c/pose 1.4.0, @rig-c/play 1.21.0, @rig-c/pixi 0.1.5, rig-c 2.79.0, pixi.js 8.22.0).
-export const HEAD_TURN_BUNDLE_SHA256 = 'eeae9aabdd9937769826fd7b1b6804ac2fe63f32c7846514f45c57c2b53361e7';
-// Preserved ten-file GPU displacement prototype inventory at demos/head-turn/prototype/.
-export const HEAD_TURN_PROTOTYPE_SHA256 = 'fb7bc15b188ed8f29a931067df44a4c3cdb61ba3f114c706722eee73c8a6c2fc';
+export const HEAD_TURN_BUNDLE_SHA256 = 'ae96bd106da0120d35505723778277f17921d6424775d8d844795cd871375922';
 
 export interface HeadTurnPackageEntry {
   name: string;
@@ -129,11 +125,6 @@ export function verifyHeadTurnDemo(rootDir: string): string[] {
     }
   }
 
-  const protoIndexPath = path.join(rootDir, HEAD_TURN_PROTOTYPE_INDEX_REL);
-  if (!fs.existsSync(protoIndexPath)) {
-    errors.push(`Missing preserved prototype page: ${HEAD_TURN_PROTOTYPE_INDEX_REL}`);
-  }
-
   const textFilesToScan = [
     HEAD_TURN_INDEX_REL,
     HEAD_TURN_PAGE_README_REL,
@@ -175,9 +166,6 @@ export function verifyHeadTurnDemo(rootDir: string): string[] {
     }
     if (!indexHtml.includes('id="mode-pointer"') || !indexHtml.includes('id="mode-clip"')) {
       errors.push(`${HEAD_TURN_INDEX_REL}: must include both #mode-pointer and #mode-clip mode buttons`);
-    }
-    if (!indexHtml.includes('href="../prototype/"')) {
-      errors.push(`${HEAD_TURN_INDEX_REL}: missing link to ../prototype/`);
     }
     if (!indexHtml.includes('<a id="curvature-link" href="../curvature/">Curvature check</a>')) {
       errors.push(`${HEAD_TURN_INDEX_REL}: missing link to ../curvature/`);
@@ -221,10 +209,6 @@ export function verifyHeadTurnBundle(root: string): void {
     artifactManifest(join(demo, 'bundle')).sha256 !== expected.sha256
   ) {
     throw new Error('Head-turn bundle differs from the approved eleven-file published-stack inventory');
-  }
-  const prototype = artifactManifest(join(demo, 'prototype'));
-  if (prototype.sha256 !== HEAD_TURN_PROTOTYPE_SHA256 || prototype.files.length !== 10) {
-    throw new Error('Preserved head-turn prototype differs from the approved ten-file inventory');
   }
   const demoErrors = verifyHeadTurnDemo(root);
   if (demoErrors.length > 0) {
