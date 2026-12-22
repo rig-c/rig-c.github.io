@@ -36,7 +36,7 @@ rigc: wrote build/skeleton.model.json
 exit=0</code></pre></figure>
 </div>
 
-<p class="mod-skip">Real output from Character 1's rig, <code>rig-c</code> 2.61.0 (long lines wrapped). Why the summary says 52 when the gate has 50 rules: <a href="#how-the-gate-decides">below</a>. Skip to <a href="#install">Install</a> · <a href="#inputs-and-outputs">Inputs and outputs</a> · <a href="#limits">Limits</a> · <a href="#go-deeper">Docs</a></p>
+<p class="mod-skip">Real output from Character 1's rig, <code>rig-c</code> 2.61.0 (long lines wrapped). Why the summary's total is not the number of rules: <a href="#how-the-gate-decides">below</a>. Skip to <a href="#install">Install</a> · <a href="#inputs-and-outputs">Inputs and outputs</a> · <a href="#limits">Limits</a> · <a href="#go-deeper">Docs</a></p>
 
 {{thread:core}}
 
@@ -117,9 +117,9 @@ When a person needs to judge the motion against footage and hand back notes, tha
 
 1. **Measure the art.** rigc reads the PNGs themselves instead of trusting sizes you typed, so the skeleton and the atlas cannot drift apart.
 2. **Compile two specs.** The rig spec (`rigc-rig/1`) holds structure — bones, slots in draw order, skins. The motion spec (`rigc-motion/1`) holds time — animations, tracks, keys.
-3. **Gate.** The default profile, `spine`, runs the 36 validity rules: *is this valid Spine 4.3 that any runtime plays correctly?* `--profile rig-play` runs all 50; the extra 14 are one renderer's and one canvas budget's policy, which is why they are opt-in. Every report names its profile and lists, on `PROF` lines, the rules it left out.
+3. **Gate.** The default profile, `spine`, runs the 36 validity rules: *is this valid Spine 4.3 that any runtime plays correctly?* `--profile rig-play` runs all 51; the extra 15 are one renderer's and one canvas budget's policy, which is why they are opt-in. Every report names its profile and lists, on `PROF` lines, the rules it left out.
 
-   **Why a report counts 52.** The registry holds 50 named assertions, and `spine` + the 14 policy rules = 50. The published package links no Spine runtime, so the round trip's own parse, `A00_ROUNDTRIP_PARSE`, reports SKIP; in its place the report also carries the model side's two parse rules, `A00_MODEL_READ` and `A00_MODEL_REGIONS_ON_PAGES`, which the registry does not hold — so the summary totals 52 (rig-c 2.61.0, as in the runs on this page: 21 measured + 17 skipped + 14 not in profile `spine`).
+   **Why a report's total is not 51.** The registry holds 51 named assertions: `spine`'s 36 and the 15 policy rules. The published package links no Spine runtime, so the round trip's own parse, `A00_ROUNDTRIP_PARSE`, reports SKIP; in its place the report also carries the model side's two parse rules, `A00_MODEL_READ` and `A00_MODEL_REGIONS_ON_PAGES`, which the registry does not hold. A 3.13.1 summary therefore totals 53. The runs on this page were recorded with rig-c 2.61.0, when the registry held 50, so they total 52: 21 measured + 17 skipped + 14 not in profile `spine`.
 4. **Write, or refuse.** Only a green gate writes `--out`.
 
 The published package links no Spine runtime, so `A00_ROUNDTRIP_PARSE` — Spine's own parse — reports SKIP. Install `@esotericsoftware/spine-core` beside it and the same `rigc` runs that round trip too, plus `validate`, `preview`, `vote`, `bench` and `bonedist`.
@@ -159,7 +159,7 @@ The published package declares Bun 1.4.0 or later. The canonical npm package is 
 - [README: Licensing, stated plainly](https://github.com/rig-c/core#licensing-stated-plainly) and [NOTICE.md](https://github.com/rig-c/core/blob/main/NOTICE.md)
 - [docs/AUTHORING.md](https://github.com/rig-c/core/blob/main/docs/AUTHORING.md) — the format guide; read it before writing a spec
 - [docs/RIGGING.md](https://github.com/rig-c/core/blob/main/docs/RIGGING.md) · [docs/MOTION.md](https://github.com/rig-c/core/blob/main/docs/MOTION.md) · [docs/FACE.md](https://github.com/rig-c/core/blob/main/docs/FACE.md) · [docs/INGEST.md](https://github.com/rig-c/core/blob/main/docs/INGEST.md) · [docs/PROMPTING.md](https://github.com/rig-c/core/blob/main/docs/PROMPTING.md)
-- [docs/BENCHMARK.md](https://github.com/rig-c/core/blob/main/docs/BENCHMARK.md) — why you can trust the output, and the 50 assertions with their profiles
+- [docs/BENCHMARK.md](https://github.com/rig-c/core/blob/main/docs/BENCHMARK.md) — why you can trust the output, and the 51 assertions with their profiles
 - [npm: @rig-c/core](https://www.npmjs.com/package/@rig-c/core) · [CHANGELOG.md](https://github.com/rig-c/core/blob/main/CHANGELOG.md)
 - Start here: [/docs/getting-started/](/docs/getting-started/)
 
@@ -190,8 +190,8 @@ The published package declares Bun 1.4.0 or later. The canonical npm package is 
 - measures PNGs rather than typed sizes, so sizes cannot drift — README.md:259-260, 307-309
 - rig spec rigc-rig/1: bones, slots (draw order), skins — README.md:275-276, 280, 305-306
 - motion spec rigc-motion/1: time only, aimed at rig by name — README.md:313, 317
-- 52 = 50 registry assertions + A00_MODEL_READ + A00_MODEL_REGIONS_ON_PAGES on the core entry — rig-c/core README lines 68-74 (origin/main, 2.61.0)
-- default profile spine, 36 validity rules; rig-play all 50; extra 14 = one renderer's and one canvas budget's policy, opt-in — README.md:627-630; `rigc build --help` line 22
+- recorded 52 = 50 registry assertions + A00_MODEL_READ + A00_MODEL_REGIONS_ON_PAGES on the core entry — rig-c/core README lines 68-74 (2.61.0); current 53 = 51 + the same two — @rig-c/core 3.13.1 README.md ("totals 53 on the core entry") and docs/AUTHORING.md
+- default profile spine, 36 validity rules; rig-play all 51; extra 15 = one renderer's and one canvas budget's policy, opt-in — @rig-c/core 3.13.1 docs/AUTHORING.md, `--profile` row
 - writes only if gate green — README.md:600
 - green says nothing about the picture; render/inspect/check — README.md:519, README.md:44, README.md:616
 - published package links no Spine runtime; install spine-core beside → round trip on every build — README.md:64, 75-76
@@ -204,7 +204,7 @@ The published package declares Bun 1.4.0 or later. The canonical npm package is 
 - build and render command shapes — `bunx rig-c@2.61.0 --help` (build --rig/--motion/--out; render --candidate)
 - A00_ROUNDTRIP_PARSE runs only where runtime installed, SKIP elsewhere — README.md:68-70; `rigc build --help` lines 33-34
 - ingest = build backwards, byte for byte — `rigc --help` ("ingest runs build backwards … build(ingest(x)) is x, byte for byte"); README.md:606
-- docs list and descriptions (AUTHORING read before writing a spec; BENCHMARK = why you can trust output, 50 assertions with profiles) — README.md:789-796
+- docs list and descriptions (AUTHORING read before writing a spec; BENCHMARK = why you can trust output, 51 assertions with profiles) — README.md:789-796
 - README anchors from headings — README.md:21, 80, 132, 189, 239, 591, 644
 - CHANGELOG.md exists, top entry 2.61.0 — origin/main CHANGELOG.md:3
 -->
