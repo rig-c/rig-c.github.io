@@ -61,6 +61,32 @@ The player does not run its own clock: the page calls `frame(dt)`, so pausing, s
 
 **Key terms.** *Model document* — `skeleton.model.json` (spec `rigc-compiled/3`). *Region attachment* — a rigid part, an `<img>` with a CSS matrix. *Mesh attachment* — a deforming part on its own small canvas. *Render mode* — `dom` (default) or `canvas`. *Mesh backend* — `webgl` (default since 1.9) or `canvas2d`. *Attachment set* — a named swap of slot attachments from `sets.json`.
 
+## Composed takes
+
+A rig can also be one figure in a scene, with a painted backdrop behind it and more plates in front. `@rig-c/play/composed-take` mounts such a take on one canvas and moves each plate by its own amount. You name the planes; every drawable slot belongs to exactly one:
+
+```ts
+import { mountComposedTake } from '@rig-c/play/composed-take';
+
+const take = await mountComposedTake(viewport, {
+  modelUrl: '/take/skeleton.model.json',
+  animation: 'idle',
+  loop: true,
+  camera: 'parallax',
+  planes: {
+    backdrop: { slots: ['backdrop'], role: 'backdrop' },
+    figure: { slots: ['actor:body'], role: 'figure' },
+    overlay: { slots: ['overlay'], role: 'overlay', gain: 0.55 },
+  },
+});
+
+// On unmount, call take.dispose().
+```
+
+`camera` is `'fixed'` (the default: the authored view), `'pan'` (every plate moves together) or `'parallax'` (the plates move by different amounts). With the last two the pointer moves the camera, and the backdrop has to be larger than the stage: if it cannot cover the movement, the take stays fixed and `take.refusal` says why. Give it the `scene.json` that [`rig-parts compose`](/docs/parts/#several-characters-in-one-scene) writes as `sceneReportUrl`, and it also plays the camera keyed in that scene.
+
+Options, defaults and refusal codes: [Mounting a composed take](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#mounting-a-composed-take).
+
 ## Install
 
 ```sh
@@ -92,6 +118,7 @@ From [REFERENCE.md §Status](https://github.com/rig-c/play/blob/main/docs/REFERE
 - [Install](https://github.com/rig-c/play#install) · [A minimal page](https://github.com/rig-c/play#a-minimal-page)
 - [Status](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#status)
 - [Attachment sets (`sets.json`)](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#attachment-sets-setsjson)
+- [Rendering a still with chosen sets, headless](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#rendering-a-still-with-chosen-sets-headless) — a short Playwright script that draws one PNG with the outfit, expression or mouth shape you name; `rigc render` does not read `sets.json`
 - [Runtime knobs and what they cost](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#runtime-knobs-and-what-they-cost)
 - [Benchmark: DOM, canvas and official WebGL](https://github.com/rig-c/play/blob/main/docs/BENCHMARK.md#benchmark-dom-canvas-and-official-webgl)
 - [How it works](https://github.com/rig-c/play#how-it-works)

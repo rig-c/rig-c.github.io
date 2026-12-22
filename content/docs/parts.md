@@ -93,6 +93,26 @@ Either way, declare `config.turn.roles`: at least one `surface` becomes a depth-
 
 The [config contract](https://github.com/rig-c/parts/blob/main/docs/AUTHORING.md#3-configjson-field-by-field) documents the grid, pivot, rear counter-motion and refusals; the [per-part map contract](https://github.com/rig-c/parts/blob/main/docs/AUTHORING.md#per-part-provider-maps-897) documents the recipe, the map format and the `DEPTH_*` refusals. All turn-bound sheets in a group must share a polarity and scale. Surface grids default to 13 × 16 cells and are limited to 2,400 triangles per slot and 4,000 across surfaces. These are producer limits; the much denser [standalone head-turn demo](/examples/#preview-depth-driven-head-turn) is a separate implementation. An upright head is an input requirement: the rig stage warns by name (`RIG_TURN_HEAD_ROLL`) when the eye line it reads is rolled.
 
+## Several characters in one scene
+
+`compose` binds characters that already passed `build` into one rig. A scene file gives the canvas, each character's build folder and offset, any background or foreground plates, and the draw order from back to front:
+
+```json
+{ "spec": "spine-parts-scene/1",
+  "canvas": { "width": 1664, "height": 1216 },
+  "plate": { "image": "plate.png", "provenance": "generated" },
+  "characters": [
+    { "id": "left",  "build": "out-left",  "offset": [0, 0] },
+    { "id": "right", "build": "out-right", "offset": [832, 0] } ],
+  "order": [ "left", "right" ] }
+```
+
+```sh
+rig-parts compose --scene scene.json --out scene
+```
+
+Every bone, slot and track keeps its name behind its character's id, so two rigs with a `face` do not collide. The scene can also carry its own clips and a keyed camera with pan and zoom. The result goes through the same Core gate and the same checks as a single character, and `scene.json` records what was placed where. [Play](/docs/play/#composed-takes) plays the scene in a page. Every field: [Composing several characters](https://github.com/rig-c/parts/blob/main/docs/AUTHORING.md#composing-several-characters-compose-issue-74).
+
 ## Install
 
 ```sh
