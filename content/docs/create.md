@@ -41,7 +41,7 @@ Create is where a rig starts. You bring a painting and say what you want; your a
 A project moves through four steps:
 
 1. **Parts and meshes.** The agent prepares the layers, assembles the parts and shows the checked result.
-2. **Rigging interview.** The agent explains how the character will be rigged and how it will deform.
+2. **Rigging interview.** The agent explains how the character will be rigged and how it will deform. Say here if you want a 2.5D head turn: the rig can keep the painted view, turn the head with depth, or [turn the head and body](https://github.com/rig-c/create/blob/main/docs/INTERVIEW.md#post-production-choices-on-the-recorded-rig).
 3. **Rig and animation.** The agent builds the rig and shows its motion.
 4. **Direction.** You choose one composition in chat, with its camera and take length. The agent composes the take and shows it.
 
@@ -64,7 +64,7 @@ The agent tells you its plan once per step in chat and carries on; nothing waits
 - **A fresh project is incomplete**: `rig-create interview --check p1 --json` exits nonzero while data is missing. Follow `next` rather than editing `project.json` by hand.
 - **A sign-off is optional**: `signoff` records a person's words when they want to give them. No step waits for one, and it does not move the project.
 - **Review takes comments, not decisions**: composition and other choices are made in chat, and the agent records your exact words.
-- **Not in 1.0 yet: a 2.5D head turn.** The post interview can ask for one, but the direction format has no depth or turn fields, so nothing produces it yet.
+- **A head turn belongs to the rig, not the take**: the direction step cannot time one. The default route needs a depth model you supply, and Parts rates the turn for about ±15° left and right and ±12° up and down ([what it will not do](https://github.com/rig-c/parts/blob/main/docs/DEPTH.md#what-it-will-not-do)).
 
 ## Go deeper
 
@@ -82,7 +82,8 @@ The agent tells you its plan once per step in chat and carries on; nothing waits
 - README "Why it exists" and "What it provides" — base motion, camera/timing after rig acceptance, feedback, explicit delegation, scaffold, direction/sign-offs/versions and installed-package guide.
 - README "Recording approvals" — signoff records without moving the stage, preserves existing answers/delegations and keeps verbatim input.
 - https://github.com/rig-c/rig-c.github.io/issues/140 — human acts in Review recorded by create's writers. Publication and alias confirmed by the parent for 1.0.1.
-- https://github.com/rig-c/create/tree/cc94700fef82f177df1692a0236778454367e090 (v1.0.1): src/stages.ts:32-44 — eleven stages; src/next.ts:1485-1488 — next lists each move's role and command or act; templates/project.json:155-157 and src/direction.ts:93-114 — post interview asks about a 2.5D head turn, but the closed direction schema has camera boxes and timing, no depth/turn fields. This limit concerns Create's direction producer; README.md:73-76 keeps depth and turn in Parts.
+- https://github.com/rig-c/create/tree/cc94700fef82f177df1692a0236778454367e090 (v1.0.1): src/stages.ts:32-44 — eleven stages; src/next.ts:1485-1488 — next lists each move's role and command or act.
+- Head turn (step 2 and its limit, issue #175): @rig-c/create 3.1.7 at 532d35ea — docs/INTERVIEW.md:19,44 (depth turn belongs to the rigging plan), :547-564 (fixed view, head turn, head and body turn; the default per-part route uses a separately supplied depth model), :568-569 (timed head-turn dials unavailable in direction); src/waypoints.ts:131-138 (the question and its options); src/rig-version.ts:858-873 (next lists the depth moves for the agent). First released in 1.1.0 (#518); supersedes the v1.0.1 reading. Rated band and limits: @rig-c/parts 2.81.1 docs/DEPTH.md "What it will not do".
 - No universal sign-off guarantee is claimed: src/stage-progress.ts:134-148 permits post-interview → accepted when post is not passed; src/check.ts:433-436,733-738 exempts direction-review when every post item is not applicable. Legacy exceptions: src/check.ts:734-736,771-782 and src/stages.ts:146-148.
 - README "Docs" and "Licence" — linked document subjects and MIT licence.
 -->
