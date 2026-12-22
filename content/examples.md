@@ -46,7 +46,7 @@ Limit: v2 keeps the nine human animations only, dropping Spineboy's `hoverboard`
 
 ### Two scenes that follow the pointer
 
-Each scene is a [composed take](/docs/play/#composed-takes): a rigged character and painted plates on one stage, playing on its own until the pointer arrives. They run `@rig-c/play` 1.31.1 on pages of their own and need JavaScript. The pointer scene is about 14 MB and the parallax scene about 10 MB before transfer compression.
+Each scene is a [composed take](/docs/play/#composed-takes): a rigged character and one or two painted plates on one stage, playing on its own until the pointer arrives. They run `@rig-c/play` 1.31.1 on pages of their own and need JavaScript. The pointer scene is about 14 MB and the parallax scene about 10 MB before transfer compression.
 
 <div class="compare">
   <figure><a href="/demos/pointer-scene/" aria-label="Open the pointer scene"><img src="/assets/demos/pointer-scene.jpg" alt="Still from the pointer scene demo: a rigged character in front of a painted background, with a view that follows the pointer" width="1744" height="981" loading="lazy"></a><figcaption><a href="/demos/pointer-scene/">Pointer scene</a> — move across the picture to steer the view; move away and the scene plays on.</figcaption></figure>
