@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, relative, sep, extname } from 'node:path';
 import { chromium } from 'playwright';
+import { runParallaxSceneSmoke } from './parallax-scene-smoke.mjs';
 import { runPointerSceneSmoke } from './pointer-scene-smoke.mjs';
 
 const slowSmoke = process.env.SITE_BROWSER_SMOKE_SLOW === '1';
@@ -170,25 +171,30 @@ try {
   assert(!timedOut, `Whole smoke deadline exceeded (${routeDeadline}ms)`);
   console.log('HEAD_TURN_SMOKE_PASS', JSON.stringify({ directions, pointerEvents: 4, bounds: result.bounds.length, clamps: result.clamps.length, appliedLocals: result.clamps.length, environments: result.environments.length, errors: errors.length, retries: 0, elapsedMs: performance.now() - started }));
 
-  // Reuse the isolated server and browser, with a separate deadline and verdict.
+  // Reuse the isolated server and browser, with a separate deadline and verdict per scene.
   clearTimeout(deadline);
-  let pointerTimedOut = false;
-  const pointerDeadline = setTimeout(() => {
-    pointerTimedOut = true;
-    console.error(`POINTER_SCENE_SMOKE_TIMEOUT ${routeDeadline}ms`);
-    void browser.close();
-    server.closeAllConnections();
-  }, routeDeadline);
-  try {
-    await page.close();
-    const pointerResult = await runPointerSceneSmoke(browser, `http://127.0.0.1:${server.address().port}`, { readinessTimeout });
-    assert(!pointerTimedOut, `Pointer scene deadline exceeded (${routeDeadline}ms)`);
-    console.log('POINTER_SCENE_SMOKE_PASS', JSON.stringify(pointerResult));
-  } catch (error) {
-    console.error('POINTER_SCENE_SMOKE_FAIL', error);
-    process.exitCode = 1;
-  } finally {
-    clearTimeout(pointerDeadline);
+  await page.close();
+  for (const [code, label, runSmoke] of [
+    ['POINTER_SCENE', 'Pointer scene', runPointerSceneSmoke],
+    ['PARALLAX_SCENE', 'Parallax scene', runParallaxSceneSmoke],
+  ]) {
+    let sceneTimedOut = false;
+    const sceneDeadline = setTimeout(() => {
+      sceneTimedOut = true;
+      console.error(`${code}_SMOKE_TIMEOUT ${routeDeadline}ms`);
+      void browser.close();
+      server.closeAllConnections();
+    }, routeDeadline);
+    try {
+      const sceneResult = await runSmoke(browser, `http://127.0.0.1:${server.address().port}`, { readinessTimeout });
+      assert(!sceneTimedOut, `${label} deadline exceeded (${routeDeadline}ms)`);
+      console.log(`${code}_SMOKE_PASS`, JSON.stringify(sceneResult));
+    } catch (error) {
+      console.error(`${code}_SMOKE_FAIL`, error);
+      process.exitCode = 1;
+    } finally {
+      clearTimeout(sceneDeadline);
+    }
   }
 } catch (error) {
   const diagnostic = await Promise.race([

@@ -14,9 +14,11 @@ import {
   HEAD_TURN_README_REL,
   REQUIRED_PUBLISHED_PACKAGES,
   REQUIRED_README_TOKENS,
+  SCENE_PATHS,
   verifyCurvaturePage,
   verifyHeadTurnBundle,
   verifyHeadTurnDemo,
+  verifySceneBundles,
 } from './head-turn.ts';
 import { ROOT_DIR } from './output.ts';
 
@@ -296,5 +298,40 @@ describe('verifyHeadTurnDemo & verifyHeadTurnBundle', () => {
     );
     const errors = verifyHeadTurnDemo(dir);
     expect(errors.some((e) => e.includes('missing required published package "@rig-c/pose"'))).toBe(true);
+  });
+});
+
+describe('composed scene bundles', () => {
+  test('committed pointer and parallax scenes match their recorded manifests', () => {
+    expect(verifySceneBundles(ROOT_DIR)).toEqual([]);
+  });
+
+  test('an altered entry or a missing file fails in either scene', () => {
+    const dir = makeTempDir();
+    for (const scene of SCENE_PATHS) cpSync(join(ROOT_DIR, scene), join(dir, scene), { recursive: true });
+    expect(verifySceneBundles(dir)).toEqual([]);
+    for (const scene of SCENE_PATHS) {
+      const plants: Array<[string, (body: string) => string | null, string]> = [
+        ['bundle-manifest.json', (body) => body.replace(/"bytes": \d+/, '"bytes": 1'), 'digest mismatch'],
+        ['bundle/runtime.js', () => null, 'missing runtime.js'],
+        ['bundle/runtime.js', (body) => `${body}\n`, 'changed runtime.js'],
+        ['bundle-manifest.json', () => null, 'Missing bundle manifest'],
+        ['package-manifest.json', (body) => body.replace('"bytes": 124654', '"bytes": 1'), 'differs from the approved package record'],
+        ['package-manifest.json', () => null, 'Missing package manifest'],
+      ];
+      for (const [file, plant, message] of plants) {
+        const target = join(dir, scene, file);
+        const original = readFileSync(target, 'utf8');
+        const planted = plant(original);
+        if (planted === null) rmSync(target);
+        else writeFileSync(target, planted);
+        const errors = verifySceneBundles(dir);
+        expect(errors).toHaveLength(1);
+        expect(errors[0]).toContain(scene);
+        expect(errors[0]).toContain(message);
+        writeFileSync(target, original);
+      }
+    }
+    expect(verifySceneBundles(dir)).toEqual([]);
   });
 });

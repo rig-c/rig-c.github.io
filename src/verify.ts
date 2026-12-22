@@ -2,7 +2,7 @@ import { checkInternalLinks, siteDocuments } from './links.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { artifactManifest, verifyManifest } from './deployment.ts';
-import { verifyCurvaturePage, verifyHeadTurnBundle } from './head-turn.ts';
+import { verifyCurvaturePage, verifyHeadTurnBundle, verifySceneBundles } from './head-turn.ts';
 import { DEFAULT_OUTPUT, outputRoot, parseOutputArgs, ROOT_DIR as SOURCE_ROOT } from './output.ts';
 import { htmlRel, mdRoute, PAGES, REDIRECTS, SITE_ORIGIN } from './content.ts';
 
@@ -143,6 +143,7 @@ export function verifySite(outDir = DEFAULT_OUTPUT): void {
       const outputFiles = artifactManifest(join(ROOT_DIR, directory)).files;
       if (JSON.stringify(sourceFiles) !== JSON.stringify(outputFiles)) errors.push(`Authored ${directory} file set differs`);
     }
+    errors.push(...verifySceneBundles(ROOT_DIR));
     verifyHeadTurnBundle(ROOT_DIR);
     errors.push(...verifyCurvaturePage(ROOT_DIR));
     verifyManifest(ROOT_DIR);

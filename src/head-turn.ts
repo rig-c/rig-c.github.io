@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs, { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path, { join } from 'node:path';
 import { artifactManifest, parseManifest } from './deployment.ts';
@@ -5,7 +6,6 @@ import { artifactManifest, parseManifest } from './deployment.ts';
 export const HEAD_TURN_PATH = 'demos/head-turn';
 export const HEAD_TURN_MANIFEST_REL = 'demos/head-turn/bundle-manifest.json';
 export const HEAD_TURN_PACKAGE_MANIFEST_REL = 'demos/head-turn/package-manifest.json';
-export const HEAD_TURN_BUNDLE_DIR_REL = 'demos/head-turn/bundle';
 export const HEAD_TURN_INDEX_REL = 'demos/head-turn/index.html';
 export const HEAD_TURN_PAGE_README_REL = 'demos/head-turn/README.md';
 export const HEAD_TURN_APP_REL = 'demos/head-turn/bundle/app.js';
@@ -87,29 +87,51 @@ function verifyPackageEntries(
   }
 }
 
-export function verifyHeadTurnDemo(rootDir: string): string[] {
-  const errors: string[] = [];
-  const manifestPath = path.join(rootDir, HEAD_TURN_MANIFEST_REL);
-  if (!fs.existsSync(manifestPath)) {
-    return [`Missing head-turn bundle manifest: ${HEAD_TURN_MANIFEST_REL}`];
-  }
+// Shared by every demo with a recorded bundle: names each file that is missing, changed or unlisted.
+export function verifyRecordedBundle(rootDir: string, demoPath: string): string[] {
+  const manifestRel = `${demoPath}/bundle-manifest.json`;
+  const manifestPath = path.join(rootDir, manifestRel);
+  if (!fs.existsSync(manifestPath)) return [`Missing bundle manifest: ${manifestRel}`];
 
   let expected;
   try {
     expected = parseManifest(fs.readFileSync(manifestPath, 'utf-8'));
   } catch (err) {
-    return [`Invalid manifest in ${HEAD_TURN_MANIFEST_REL}: ${(err as Error).message}`];
+    return [`Invalid manifest in ${manifestRel}: ${(err as Error).message}`];
   }
 
-  const bundleDir = path.join(rootDir, HEAD_TURN_BUNDLE_DIR_REL);
-  if (!fs.existsSync(bundleDir)) {
-    errors.push(`Missing head-turn bundle directory: ${HEAD_TURN_BUNDLE_DIR_REL}`);
-  } else {
-    const actual = artifactManifest(bundleDir);
-    if (actual.sha256 !== expected.sha256) {
-      errors.push(`${HEAD_TURN_MANIFEST_REL}: bundle files differ from recorded manifest sha256`);
+  const bundleDir = path.join(rootDir, demoPath, 'bundle');
+  if (!fs.existsSync(bundleDir)) return [`Missing bundle directory: ${demoPath}/bundle`];
+  const actual = artifactManifest(bundleDir);
+  if (actual.sha256 === expected.sha256) return [];
+  const recorded = new Map(expected.files.map((file) => [file.path, file.sha256]));
+  const found = new Map(actual.files.map((file) => [file.path, file.sha256]));
+  const differences = [...new Set([...recorded.keys(), ...found.keys()])].sort().flatMap((file) =>
+    !found.has(file) ? [`missing ${file}`]
+      : !recorded.has(file) ? [`unlisted ${file}`]
+        : recorded.get(file) !== found.get(file) ? [`changed ${file}`] : []);
+  return [`${manifestRel}: bundle files differ from recorded manifest sha256 (${differences.join(', ') || 'byte counts'})`];
+}
+
+// The composed-take scenes load the same runtime.js, so both carry the same record of what it was built from.
+export const SCENE_PATHS = ['demos/pointer-scene', 'demos/parallax-scene'] as const;
+export const SCENE_PACKAGE_MANIFEST_SHA256 = '5f86e4df524464ef0d289dd7aff4817160a890ac5df9f737ba67dcc7a55f4b5b';
+
+export function verifySceneBundles(rootDir: string): string[] {
+  return SCENE_PATHS.flatMap((demoPath) => {
+    const errors = verifyRecordedBundle(rootDir, demoPath);
+    const packageRel = `${demoPath}/package-manifest.json`;
+    const packagePath = join(rootDir, packageRel);
+    if (!existsSync(packagePath)) errors.push(`Missing package manifest: ${packageRel}`);
+    else if (createHash('sha256').update(readFileSync(packagePath)).digest('hex') !== SCENE_PACKAGE_MANIFEST_SHA256) {
+      errors.push(`${packageRel}: differs from the approved package record`);
     }
-  }
+    return errors;
+  });
+}
+
+export function verifyHeadTurnDemo(rootDir: string): string[] {
+  const errors = verifyRecordedBundle(rootDir, HEAD_TURN_PATH);
 
   const pkgManifestPath = path.join(rootDir, HEAD_TURN_PACKAGE_MANIFEST_REL);
   if (!fs.existsSync(pkgManifestPath)) {
