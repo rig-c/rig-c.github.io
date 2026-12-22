@@ -69,8 +69,14 @@ describe('Actions deployment authority and ordering', () => {
     expect(jobs.build['timeout-minutes']).toBe(10);
     const install = steps.find((step: any) => step.run === 'bun install --frozen-lockfile');
     expect(install).toBeDefined();
-    const browserInstall = steps.find((step: any) => step.run === 'bunx --no-install playwright install --with-deps chromium');
+    const browserInstall = steps.find((step: any) => step.run?.includes('bunx --no-install playwright install chromium'));
     expect(browserInstall.env.PLAYWRIGHT_SKIP_BROWSER_GC).toBe('1');
+    // Both halves are bounded so that a slow mirror cannot use up the step limit.
+    expect(browserInstall.run).toContain('timeout -k 5 60 bunx --no-install playwright install-deps chromium ||');
+    expect(browserInstall.run).toContain('timeout -k 5 45 bunx --no-install playwright install chromium && exit 0');
+    expect(browserInstall.run.trimEnd().endsWith('exit 1')).toBe(true);
+    expect(browserInstall['timeout-minutes']).toBe(3);
+    expect(browserInstall['continue-on-error']).toBeUndefined();
     expect(uploadIndex).toBeGreaterThan(compareIndex);
     expect(steps[buildIndex]['continue-on-error']).toBeUndefined();
     expect(steps[buildIndex].env.SITE_FAILURE_FIXTURE).toBe("${{ inputs.failure_fixture || 'none' }}");
