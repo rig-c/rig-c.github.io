@@ -33,7 +33,7 @@ Built by its producer from its config and painting, Character 1's shirt has a fl
       <img src="/assets/docs/review-flow-poster.jpg" alt="The rig-review page with Character 1's whole rig playing its idle" width="1600" height="1000">
     </video>
   </div>
-  <figcaption><span class="media-kind">Recorded video</span> The whole case in 23 seconds: <code>rig-review</code> 0.7.1 driven through its own page on Character 1 as <code>@rig-c/parts</code> 1.44.0 builds it from examples <code>c239b09</code> — pause at 1.25 s, pick and solo <code>topwear</code>, zoom on the shoulder; in Setup, <em>Edit mesh</em> on the shoulder, then drag the R chest region up 30 px and <em>Apply · Rebuild</em>; pin the shoulder as feedback, submit, and the export. The producer's run behind Apply (remesh 109 s + compile 5 s in this capture) is cut to its result line; nothing else is edited but the two ends. The cursor is drawn in, and the last shots are <code>rig-review feedback --format json</code> opened in the same browser.</figcaption>
+  <figcaption><span class="media-kind">Recorded video</span> The whole case in 23 seconds: <code>rig-review</code> 0.7.1 driven through its own page on Character 1 as <code>@rig-c/parts</code> 1.44.0 builds it from examples <code>c239b09</code> — pause at 1.25 s, pick and solo <code>topwear</code>, zoom on the shoulder; in Setup, <em>Edit mesh</em> on the shoulder, then drag the R chest region up 30 px and <em>Apply · Rebuild</em>; pin the shoulder as feedback, submit, and the export. The producer's run behind Apply (remesh 109 s + compile 5 s in this capture) is cut to its result line; nothing else is edited but the two ends. The cursor is drawn in, and the last shots are <code>rig-review feedback --format json</code> opened in the same browser. This is a 0.7.1 recording: the review dialog and its <em>Submit review</em> button were removed later, and step 3 describes how feedback is sent today.</figcaption>
 </figure>
 
 <div class="case">
@@ -53,46 +53,25 @@ Built by its producer from its config and painting, Character 1's shirt has a fl
 
 ### 2. Change the setup, and let the producer rebuild it
 
-In Setup, *Chest regions* draws the config's two chest circles on the shirt. Dragging the R circle's centre from y 665 to 635 changes one number; *Apply · Rebuild* sends it. "Review builds no mesh itself and never runs a manifest command" (README, *Chest regions*): the server writes the regions into the shirt's entry of a scratch copy of the config, runs the installed `rig-parts remesh` for that part and `rigc build`, both in scratch under review's state directory, and the rebuilt rig replaces the drawn one with the same camera. The editor bar ends on the producer's result — `Applied topwear with @rig-c/parts 1.44.0 · remesh … s + compile … s · Reset returns to the inspected build` — and the shirt goes from 502 to 504 vertices and 885 to 889 triangles. The inspected package is only read.
+In Setup, *Chest regions* draws the config's two chest circles on the shirt. Dragging the R circle's centre from y 665 to 635 changes one number; *Apply · Rebuild* sends it. "Review builds no mesh itself and never runs a manifest command" ([PANELS.md, *Chest regions*](https://github.com/rig-c/review/blob/main/docs/PANELS.md#chest-regions-designate-rebuild-watch)): the server writes the regions into the shirt's entry of a scratch copy of the config, runs the installed `rig-parts remesh` for that part and `rigc build`, both in scratch under review's state directory, and the rebuilt rig replaces the drawn one with the same camera. The editor bar ends on the producer's result — `Applied topwear with @rig-c/parts 1.44.0 · remesh … s + compile … s · Reset returns to the inspected build` — and the shirt goes from 502 to 504 vertices and 885 to 889 triangles. The inspected package is only read.
 
-Motion edits work the same way: "The producer writes motion in scratch; review never authors keys" (README, intro). The chest edit here shows the loop; it does not touch the shoulder.
+Motion edits work the same way: "Motion and mesh edits go to the installed producer as data and come back as a scratch build" (README). The chest edit here shows the loop; it does not touch the shoulder.
 
 </div>
 
 <div class="case">
 
-### 3. Pin it, and submit
+### 3. Pin it, and send the comment
 
-*Use slot for feedback* opens the review dialog with the target filled in; then a frame range, a category and one line of summary, *Add feedback*, status *Changes requested*, *Submit review*. The page has no export button: `rig-review feedback <dir> --config <config.json> … --format json` prints the submission (`--format issue` prints issue-ready Markdown):
+Return to the inspected build with *Reset* first: a comment names the files that were opened, so Review refuses one while a rebuilt scratch rig is on the stage. Then turn on *Comment · C*, drag a rectangle over the shoulder and type one line. The pin keeps the frame or time, the camera, a crop of what was on screen, and a target you can change: a bone, a slot or the whole rig. Comments stay as drafts until you press *Send comments*, which saves them on your machine. There is no approve or reject button, and nothing is posted for you.
 
-```json
-{
-  "schema": "rig-review-session/1",
-  "reviewedSource": {
-    "viewerVersion": "0.7.1", "runtimeVersion": "1.12.0",
-    "rig": { "path": "build/skeleton.model.json", "sha256": "1f0e98202ea9dadf…" },
-    "handoff": { "schema": "rig-review-handoff/1", "how": "declared", "via": "open --config",
-                 "config": { "path": "config.json", "sha256": "b132cc7680cdc3c4…" }, … }
-  },
-  "status": "changes-requested",
-  "feedback": [{
-    "frameStart": 15, "frameEnd": 15,
-    "target": { "kind": "slot", "name": "topwear" },
-    "category": "defect",
-    "summary": "Screen-left shoulder top of topwear is flat and indented (cloth alpha cut); exposed when hair moves aside",
-    "context": { "animation": "idle", "time": 1.2500000000000004, "frame": null, …
-      "applied": {
-        "schema": "rig-review-applied/1", "part": "topwear",
-        "regions": [{ "name": "bust_r", "shape": "circle", "cx": 295, "cy": 635, "r": 21, … }, …],
-        "producer": { "package": "@rig-c/parts", "version": "1.44.0" },
-        "compiler": { "package": "rig-c", "version": "2.64.1" },
-        "line": "rig-parts remesh: wrote 21 file(s) under revision, the provenance in remesh.json",
-        "modelHash": "0ed6916485b591e9…" } }
-  }]
-}
+The agent reads them from the command line:
+
+```sh
+rig-review feedback <dir> --config <config.json> --format json
 ```
 
-The rig's hash, the handoff's hashes, the viewer and runtime versions and the saved camera mean anyone holding the issue can reopen exactly this view. `reviewedSource` still names the inspected build; `context.applied` names what was on the stage when the feedback was written — the regions sent, the producer and compiler, the producer's last line and the rebuilt model's hash. `"frame": null` is honest: this build declares no frame clock, so review shows `rate unknown`, and the 15 is a number the reviewer entered (1.25 s at the check sampler's 12 fps).
+`--format issue` prints the same feedback as issue-ready Markdown. The sent comments are in the export under `localComments` (`rig-review/local-comments@1`), each with the time it was sent and the package it was made on: its id, revision and source hash, and the hashes of the files that were reviewed. If the package has changed since, the export marks that send `earlierSource: true` instead of presenting it as feedback on the new files. Reviews saved by older versions, with their approved or changes-requested status, can still be read with the same command.
 
 </div>
 
@@ -111,24 +90,27 @@ The repair is not in the config: a guarded stage restored the original shirt clo
 
 Review also lines a build up against reference footage — side by side, synchronized cameras, frame strips — which is how a retargeted motion like the [Pose](/docs/pose/) page's cup swing gets judged against what it was meant to copy.
 
+Parts can be checked earlier still, before there is a rig: `npx rig-review parts <out>` opens a `rig-parts` output folder and shows every part as an image, in draw order, so a missing piece or a ragged edge is caught before it moves. Comments work the same way there, and `rig-review parts <out> --format json` reads them back.
+
 ## Install
 ```sh
 npm i -D @rig-c/review
 npx rig-review open /absolute/path/to/output
 ```
-Runs under Bun 1.3.0 or later, which must be on `PATH`; `open` prints a loopback URL and exits (README §"Start"). Apply runs the `@rig-c/parts` installed beside the package, never one from `PATH`, and review installs nothing: without it Apply refuses `MODELING_PRODUCER_NOT_INSTALLED … bun add -d @rig-c/parts` (README §"Chest regions").
+Runs under Bun 1.3.0 or later, which must be on `PATH`; `open` prints a loopback URL and exits. Apply runs the `@rig-c/parts` installed beside the package, never one from `PATH`, and review installs nothing: without it Apply refuses `MODELING_PRODUCER_NOT_INSTALLED … bun add -d @rig-c/parts`.
 
 ## Inputs and outputs
 | In | Out |
 | --- | --- |
 | An output folder: `skeleton.model.json` (root or `build/`), `motion.json`, `report.json`, `skeleton.json`/`.skel`/`.atlas` | A loopback inspection page (`127.0.0.1` only) |
-| Source references: videos (`.mp4`, `.webm`, `.mov`), strip/contact/sheet images, `*pose*.json` sequences | Saved review session: status, checkpoint outcomes and feedback, under `~/.local/state/rig-c-review/` |
+| Source references: videos (`.mp4`, `.webm`, `.mov`), strip/contact/sheet images, `*pose*.json` sequences | Sent comments, bound to the exact files that were reviewed, under `~/.local/state/rig-c-review/` |
 | (optional) the producer handoff: `--config`, `--parts`, and `--source`/`--full`/`--head` for edits that rebuild from the painting | Scratch rebuilds under the state directory, loaded on the stage; nothing is written into the package |
-| (optional) a curated `review.json` with checkpoints, references and angle axes | Feedback export as JSON or issue-ready Markdown from `rig-review feedback` (`--format json` / `--format issue`); the page has no export button |
+| (optional) a curated `review.json` with checkpoints, references and angle axes | Feedback export as JSON or issue-ready Markdown from `rig-review feedback` (`--format json` / `--format issue`); a comparison also has *Feedback JSON* and *Issue Markdown* buttons |
 | For `compare`: two outputs and one local reference video | Frame strips as PNG (plus a `.png.json` provenance sidecar) or JSON |
 
 ## Limits
-- **Review authors nothing itself**: "The producer writes motion in scratch; review never authors keys"; it never writes the package's `motion.json`, meshes are rebuilt by the producer, and "weights and source art are not edited" (README, intro).
+- **Review records comments, not decisions**: there is no approval, sign-off or status to submit. Questions and choices stay in chat; [Create](/docs/create/) records them.
+- **Review authors nothing itself**: it never edits the package it shows. Motion and mesh edits go to the installed producer and come back as a scratch build.
 - **Apply needs a build its producer can reproduce**: whole-rig edits refuse `EDIT_BASELINE_MISMATCH` unless review's baseline reproduced the inspected rig (README §"Chest regions"), and the producer refuses a rig it did not write. A build with hand repairs, like the committed Character 1, can be inspected and reviewed but not rebuilt.
 - **`check` validates the delivery contract and model envelope**, not the upstream compiler gate or visual quality; a raw `skeleton.json` can be inspected but not played (README §"Existing output handoff").
 - **No frame rate is inferred**: without a declared clock the page shows `rate unknown`, and strip PNGs need the report's exact `frameTimes` (README §"Existing output handoff", §"Frame strip export").
@@ -137,13 +119,10 @@ Runs under Bun 1.3.0 or later, which must be on `PATH`; `open` prints a loopback
 
 ## Go deeper
 - [Place in the toolchain](https://github.com/rig-c/review#place-in-the-toolchain)
-- [Existing output handoff](https://github.com/rig-c/review#existing-output-handoff)
-- [Compare two outputs](https://github.com/rig-c/review#compare-two-outputs)
-- [Feedback ownership](https://github.com/rig-c/review#feedback-ownership)
-- [Chest regions (designate, rebuild, watch)](https://github.com/rig-c/review#chest-regions-designate-rebuild-watch) — the Apply · Rebuild loop
-- [One-command owner handoff](https://github.com/rig-c/review#one-command-owner-handoff)
-- [docs/REVIEW_PACKAGE.md](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md) — the `review.json` package and folder adapter ([producer handoff](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md#producer-handoff), [two-package comparison](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md#two-package-comparison))
-- [docs/DESIGN.md](https://github.com/rig-c/review/blob/main/docs/DESIGN.md) — the runnable foundation vs. future modeling touch-up
+- [docs/WORKFLOWS.md](https://github.com/rig-c/review/blob/main/docs/WORKFLOWS.md) — [existing output folders](https://github.com/rig-c/review/blob/main/docs/WORKFLOWS.md#existing-output-handoff), [comparing two outputs](https://github.com/rig-c/review/blob/main/docs/WORKFLOWS.md#compare-two-outputs), [feedback ownership](https://github.com/rig-c/review/blob/main/docs/WORKFLOWS.md#feedback-ownership) and the [one-command handoff](https://github.com/rig-c/review/blob/main/docs/WORKFLOWS.md#one-command-owner-handoff)
+- [docs/PANELS.md](https://github.com/rig-c/review/blob/main/docs/PANELS.md) — every panel, including [stage comments](https://github.com/rig-c/review/blob/main/docs/PANELS.md#stage-comments) and [chest regions](https://github.com/rig-c/review/blob/main/docs/PANELS.md#chest-regions-designate-rebuild-watch), the Apply · Rebuild loop
+- [docs/REVIEW_PACKAGE.md](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md) — the `review.json` package and folder adapter ([producer handoff](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md#producer-handoff), [local comment sends](https://github.com/rig-c/review/blob/main/docs/REVIEW_PACKAGE.md#local-comment-sends))
+- [docs/DESIGN.md](https://github.com/rig-c/review/blob/main/docs/DESIGN.md) — product design
 - [npm](https://www.npmjs.com/package/@rig-c/review) · [CHANGELOG](https://github.com/rig-c/review/blob/main/CHANGELOG.md)
 <!-- SOURCES (not published)
 - pins: @rig-c/review 0.7.1 (play 1.12.0; 0.7.1 = 0.7.0 + review#151, part pick without a handoff no longer throws — CHANGELOG; README unchanged from 0.7.0, diffed), @rig-c/parts 1.44.0 (rig-c 2.64.1 beside it), examples c239b09 family/roa config.json + inputs/painting.png + inputs/layers/{full,head}; playwright 1.63.0 headless Chromium (--use-angle=metal)
@@ -166,29 +145,33 @@ Runs under Bun 1.3.0 or later, which must be on `PATH`; `open` prints a loopback
 - human inspection and feedback gate; does not replace Core's compiler gate — README.md:13-14
 - agent does not build a new viewer per rig — README.md:3
 - playback through @rig-c/play; image, video, pose-sequence references; feedback — README.md:5
-- "The producer writes motion in scratch; review never authors keys."; never writes motion.json; meshes rebuilt by the producer; weights and source art not edited — README.md:5; CHANGELOG 0.7.0 Bug Fixes #143
+- never edits the package it shows; "Motion and mesh edits go to the installed producer as data and come back as a scratch build" — rig-review 5.7.1 README.md:17
+- comments only, no approval, sign-off or status — rig-review 5.7.1 README.md:15-23; CHANGELOG 5.0.0; docs/WORKFLOWS.md:49
+- comment refused on an applied scratch build (`COMMENT_APPLIED_BUILD_UNSUPPORTED`); pin records frame/time, camera, crop, editable target — rig-review 5.7.1 docs/PANELS.md:460-468
+- `localComments`, `rig-review/local-comments@1`, `earlierSource: true`, what a send is bound to — rig-review 5.7.1 docs/REVIEW_PACKAGE.md:315-335; src/local-comments.ts:18-40, 231-233
+- `rig-review parts <out>`: every part as an image, draw order, before a rig; Send comments; `--format json|issue` — rig-review 5.7.1 docs/PARTS_VIEW.md:3-33, 37-52
 - Apply · Rebuild runs the installed producer and reloads — README.md:577; CHANGELOG 0.7.0 #116, #120, #138
-- "Review builds no mesh itself and never runs a manifest command" — README.md:577
-- producer resolved beside the package, never PATH; MODELING_PRODUCER_NOT_INSTALLED … bun add -d @rig-c/parts; review installs nothing — README.md:579
+- "Review builds no mesh itself and never runs a manifest command" — rig-review 5.7.1 docs/PANELS.md:298
+- producer resolved beside the package, never PATH; MODELING_PRODUCER_NOT_INSTALLED … bun add -d @rig-c/parts; review installs nothing — rig-review 5.7.1 docs/PANELS.md:300
 - regions into a scratch config, rig-parts remesh then rigc build in scratch — README.md:580
 - baseline line, EDIT_BASELINE_MISMATCH for whole-rig ops — README.md:581
 - scratch under RIG_REVIEW_STATE_DIR; package only read — README.md:582
 - reload in place with same camera — README.md:583
 - applied record carried as context.applied; reviewedSource still names the inspected build — README.md:584
 - producer handoff flags; record in reviewedSource.handoff — README.md:158-172; docs/REVIEW_PACKAGE.md "Producer handoff"
-- page has no export buttons; `rig-review feedback --format json|issue` — README.md:72, README.md:96
+- a single package has no export buttons, a comparison has *Feedback JSON* and *Issue Markdown*; `rig-review feedback --format json|issue` — rig-review 5.7.1 docs/WORKFLOWS.md:49, 73
 - check validates delivery contract and model envelope, not compiler gate or visual quality — README.md:46
 - feedback bound to exact bytes; interval, target, category, summary; reviewedSource fields — README.md:72
-- feedback stored under ~/.local/state/rig-c-review/; saving/exporting modifies no model, never publishes an issue — README.md:76
+- feedback stored under ~/.local/state/rig-c-review/; saving/exporting modifies no model, never publishes an issue — rig-review 5.7.1 docs/WORKFLOWS.md:53
 - frame strip PNG/JSON, .png.json sidecar — README.md:126, README.md:136
 - recognized files: root or build/skeleton.model.json, motion.json, report.json, videos, pose json — README.md:42
 - open hashes, starts or reuses background instance, prints URL, exits; binds only 127.0.0.1 — README.md:146-147, README.md:217
 - producer clock fps+frame0 / frameTimes; `rate unknown` — README.md:44
 - compare: two packages, one reference video, one playhead — README.md:58-66
 - install + open commands — README.md:24-27
-- Bun 1.3.0 or later — README.md:29; `npm view @rig-c/review engines`
+- Bun 1.3.0 or later — rig-review 5.7.1 README.md:42; `npm view @rig-c/review engines`
 - CLI and @rig-c/review/job-host support owner hosting; Public API stability link for exports/signatures — supplied v4.0.0 README "Start": https://github.com/rig-c/review/blob/main/README.md; https://github.com/rig-c/review/blob/main/docs/STABILITY.md
 - review.json with checkpoints, references, angle axes — README.md:48
-- README anchors exist — README.md headings "Place in the toolchain", "Existing output handoff", "Compare two outputs", "Feedback ownership", "One-command owner handoff", "Chest regions (designate, rebuild, watch)"; docs/REVIEW_PACKAGE.md "Producer handoff", "Two-package comparison"
-- docs files — docs/REVIEW_PACKAGE.md:1, docs/DESIGN.md:1
+- linked anchors exist — rig-review 5.7.1 README.md "Place in the toolchain"; docs/WORKFLOWS.md "Existing output handoff", "Compare two outputs", "Feedback ownership", "One-command owner handoff"; docs/PANELS.md "Stage comments", "Chest regions (designate, rebuild, watch)"; docs/REVIEW_PACKAGE.md "Producer handoff", "Local comment sends"
+- docs files — rig-review 5.7.1 docs/WORKFLOWS.md, docs/PANELS.md, docs/REVIEW_PACKAGE.md, docs/PARTS_VIEW.md, docs/DESIGN.md
 -->
