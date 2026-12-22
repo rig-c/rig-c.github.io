@@ -45,7 +45,7 @@ Try the CPU-only, no-Python path from prepared example layers: **[Getting starte
 | [**@rig-c/create**](/docs/create/) | `{{version:create}}` | `bunx rig-create init p1` | Starts the project from one painting and keeps its record: the agent's plan for each step, your choices in chat and the current result. |
 | [**@rig-c/parts**](/docs/parts/) | `{{version:parts}}` | `npm i -D @rig-c/parts` | Assembles one character painting's decomposed See-through layers into rig-ready parts, then authors weighted meshes, bone chains, physics, and a looping idle over them. |
 | [**@rig-c/pose**](/docs/pose/) | `{{version:pose}}` | `npm i -D @rig-c/pose` | Cleans and retargets a body-18 pose sequence (from video, dataset, or hand-placed points) onto a rig that rig-c built, gated before keys are written. |
-| [**@rig-c/core**](/docs/core/) | `{{version:core}}` | `npm i -D @rig-c/core` | The rig compiler: a rig spec and a motion spec in, Spine 4.3 skeleton data (`skeleton.json` + `.atlas`) and `skeleton.model.json` out — gated by named assertions before a byte is written (36 under the default `--profile spine`, all 50 under the opt-in `--profile rig-play`). |
+| [**@rig-c/core**](/docs/core/) | `{{version:core}}` | `npm i -D @rig-c/core` | The rig compiler: a rig spec and a motion spec in, Spine 4.3 skeleton data (`skeleton.json` + `.atlas`) and `skeleton.model.json` out — gated by named assertions before a byte is written (36 under the default `--profile spine`, all 51 under the opt-in `--profile rig-play`). |
 | [**@rig-c/review**](/docs/review/) | `{{version:review}}` | `npm i -D @rig-c/review` | Local human inspection workspace: compare setup geometry, compiled-model playback, source video/sheets, and export frame/bone/slot-bound feedback ready to become an issue. |
 | [**@rig-c/play**](/docs/play/) | `{{version:play}}` | `npm i @rig-c/play` | Plays `skeleton.model.json` in the browser with no Spine runtime — as plain DOM elements (`<img>` with CSS `matrix()`) or one `<canvas>` per player. |
 | [**@rig-c/pixi**](/docs/adapters/)<br>[**@rig-c/phaser**](/docs/adapters/)<br>[**@rig-c/three**](/docs/adapters/) | `{{version:adapters}}` | `npm i @rig-c/pixi`<br>`npm i @rig-c/phaser`<br>`npm i @rig-c/three` | Plays a rig-c compiled model inside PixiJS 8, Phaser 4.2+, or Three.js 0.186+ through `@rig-c/play`'s posing core, with no Spine runtime. |
@@ -66,7 +66,7 @@ rig-c replaces that silence with five rules:
    ```
 
 2. **Nothing is invented.** The compiler never guesses defaults from art or fills in missing numbers. Where the input is silent, it raises a named `CompileError`.
-3. **Emit only after green — and green means structural.** `rigc build` writes to disk **only** if every named assertion of its profile passes: 36 under the default `spine` profile (*is this valid Spine 4.3 that any runtime plays correctly?*), all 50 under the opt-in `rig-play` profile. `rig-parts build` adds its own measured bars (seam, loop, folds and more) on top. None of this judges the picture: in rig-c core's words, *a rig with its head off its torso passes the gate*.
+3. **Emit only after green — and green means structural.** `rigc build` writes to disk **only** if every named assertion of its profile passes: 36 under the default `spine` profile (*is this valid Spine 4.3 that any runtime plays correctly?*), all 51 under the opt-in `rig-play` profile. `rig-parts build` adds its own measured bars (seam, loop, folds and more) on top. None of this judges the picture: in rig-c core's words, *a rig with its head off its torso passes the gate*.
 4. **What was not checked is printed too.** Every gate report names the profile that judged it and lists, on `PROF` lines, the rules that profile left out. `rig-parts check` names each bar that said `SKIP` and why, and a build accepted with failing bars (`compose --accept`) is, in its own words, for looking, not shipping.
 5. **A person looks.** `rigc render` and `rigc inspect` draw what was built; [`@rig-c/review`](/docs/review/) puts it beside the source footage and exports feedback bound to a frame, bone or slot. The checks keep broken data off the disk; Review is where someone judges whether it looks right.
 
@@ -88,10 +88,10 @@ bun add @rig-c/play
 
 ### Install Agent Skills
 
-`@rig-c/core` and `@rig-c/parts` ship [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`, inside each npm package) that route coding agents directly to the authoritative authoring rules:
+Every rig-c package except Create ships [Agent Skills](https://agentskills.io) inside its npm package (`skills/<name>/SKILL.md`). `@rig-c/core` has five (`rigc`, `rigc-rigging`, `rigc-motion`, `rigc-face`, `rigc-ingest`); Parts, Pose, Play, Review and the three engine adapters have one each. Each one tells a coding agent when to load it and which guide holds the rules. `rigc skills install` links the skills of every rig-c package installed in the project. Create writes its own guide, `AGENTS.md`, into each project it starts.
 
 ```sh
-# Codex, Gemini CLI, or Antigravity: link rig-c's skills into .agents/skills/
+# Codex, Gemini CLI, or Antigravity: link every installed rig-c package's skills into .agents/skills/
 bun add -d @rig-c/core
 bun rigc skills install
 
@@ -128,6 +128,7 @@ rig-c's code is **MIT**. Which Spine terms apply depends on what plays the outpu
 Sample paintings and layers carry their own licences — Getting Started's example inputs are CC BY-NC 4.0. The full table, with sources: **[Licensing](/docs/licensing/)**.
 
 <!-- SOURCES (not published)
+- Assertion counts (36 / 51) and `rigc skills install` linking every installed rig-c package's skills: @rig-c/core 3.13.1 README.md and docs/AUTHORING.md. Skills per package: skills/*/SKILL.md in the npm tarballs core 3.13.1, parts 2.81.1, pose 1.7.0, play 1.32.0, review 5.7.1, pixi, phaser and three 0.2.0; create 3.1.7 ships none and writes AGENTS.md into a project (its docs/PROJECT.md).
 - Create project/direction/interview/signed plan and install/alias: https://github.com/rig-c/create README supplied for issue #140, introduction and "Install and start"; human acts in Review recorded by create writers: https://github.com/rig-c/rig-c.github.io/issues/140.
 - "From loose parts to a living rig" clip landing-parts-to-rig.mp4 + poster: scripts/landing-film.py --trailer <clone> --crf 23, from rig-c/trailer@2248a13 with its pinned @rig-c/parts 1.12.0 and rig-c 2.47.1 (package.json devDependencies; npm ci). build.sh steps 1-3 as written: `rig-parts build --config inputs/config.json --source inputs/painting.png --full inputs/layers/full --head inputs/layers/head --requirements inputs/requirements.json --out out/parts` -> "check: PASS; 9 of 9 bar(s) measured, 0 skipped"; film/palm.py + film/rig.py -> "bones 83 slots 29 physics 24 animations ['idle', 'show']"; `rigc build --rig out/film/rig.json --motion out/film/motion.json --out out/build --profile spine` (and rig_black.json) -> "53 assertions: 20 measured (20 passed, 0 failed), 17 skipped, 16 not in profile "spine"", "bones=83 slots=29 animations=2 regionAttachments=18 meshAttachments=11 physicsConstraints=24". Step 4 as written: show 321 frames, 16.000 s at 20 fps. Step 5 (compose.py: sky, lights, reveal, captions) not used.
 - Then the script runs, with that rigc: rigc build of out/parts/rig (rig.json + motion.json) and a black-tinted twin (every slot color 000000ff), --profile spine -> "bones=73 slots=23 animations=1"; `rigc render --animation idle --fps 30 --max 599` (121 frames, 4.000 s) and `rigc render --candidate out/build --animation show --fps 30 --max 840` (481 frames, 16.000 s), each also on the black twin; alpha recovered from the pair as compose.py does.
