@@ -1,8 +1,8 @@
 ---
 navLabel: Create
-title: "@rig-c/create: project direction, interview and signed plan"
-description: Start a rig-c project with the user's direction, an interview and a signed plan, then record human decisions made in Review.
-summaryForLlms: "@rig-c/create scaffolds a rig-c project, records the user's direction and interview, and keeps its signed plan and approvals. A project moves through eleven stages: interview → plan-approved → parts → parts-review → rigging-interview → rigging → rig-review → post-interview → post → direction-review → accepted, with human acts made in Review and recorded by create's writers."
+title: "@rig-c/create: from one painting to a rig and a directed animation"
+description: Start a rig-c project from a painting. An agent works through four steps, tells you its plan once per step, and you choose the composition in chat.
+summaryForLlms: "@rig-c/create scaffolds a rig-c project from one painting and keeps its record: step plans, choices made in chat and one current result per kind. A project moves through four steps: parts and meshes, rigging interview, rig and animation, direction. The agent tells its plan once per step and proceeds; no step waits for a signature or an approval. Review shows the current result and takes comments."
 packageName: "@rig-c/create"
 repoUrl: https://github.com/rig-c/create
 npmUrl: https://www.npmjs.com/package/@rig-c/create
@@ -12,7 +12,7 @@ npmUrl: https://www.npmjs.com/package/@rig-c/create
 ## Install
 
 ```sh
-bunx rig-create init p1
+bunx rig-create init p1 --painting ./painting.png --origin "My original painting" --owner-language en
 ```
 
 Then ask it what to do:
@@ -21,7 +21,7 @@ Then ask it what to do:
 bunx rig-create next p1
 ```
 
-`next` lists what comes now: which decisions are yours to make in Review, and which commands are the agent's.
+`next` lists the moves available now, who takes each one, and what the project is waiting for. Open `p1` with your agent and have it read the generated `AGENTS.md`.
 
 Or install the canonical package globally:
 
@@ -30,39 +30,49 @@ bun add -g @rig-c/create
 rig-create init p1
 ```
 
-Requires [Bun](https://bun.sh) 1.4.0 or newer and Git. Choose one route and a new or empty `p1` folder. `init` creates the project, installs its pinned rig-c dependencies and makes its first Git commit. If dependency installation fails, the project still exists; run `bun install` inside `p1` to recover. `init p1 --no-install` defers that installation.
+Requires [Bun](https://bun.sh) 1.4.0 or newer and Git. Choose one route and a new or empty `p1` folder. `init` creates the project, registers the painting, installs its pinned rig-c dependencies and makes its first Git commit. Without `--painting` and `--origin` it starts an empty project, and `next` asks for the painting. If dependency installation fails, the project still exists; run `bun install` inside `p1`, then commit `bun.lock`. `init p1 --no-install` defers that installation.
 
-<p class="mod-role">The project layer: the folder a rig is made in, the user's direction, the interview before rigging and the plan the user signs.</p>
+<p class="mod-role">The project layer: the folder a rig is made in, the agent's plan for each step, the choices you make in chat, and the current result of every step.</p>
 
 <p class="mod-skip">Skip to <a href="#install">Install</a> · <a href="#inputs-and-outputs">Inputs and outputs</a> · <a href="#limits">Limits</a> · <a href="#go-deeper">Docs</a></p>
 
-Create is where a rig starts. Before any rigging it interviews you about what the rig should do, turns your answers into a plan you sign, and then keeps the record of every decision after that: which parts you approved, how the rig should bend and move, and what you said when you saw the result. An agent does the work between your decisions. If you hand a decision to the agent, that is recorded as your choice too.
+Create is where a rig starts. You bring a painting and say what you want; your agent does the work, and Create keeps the record: the plan for each step, your choices in your own words, and which files are the current result.
 
-A project moves through eleven stages: **interview → plan-approved → parts → parts-review → rigging-interview → rigging → rig-review → post-interview → post → direction-review → accepted**. You make your decisions in [Review](/docs/review/), and create's writers record them.
+A project moves through four steps:
+
+1. **Parts and meshes.** The agent prepares the layers, assembles the parts and shows the checked result.
+2. **Rigging interview.** The agent explains how the character will be rigged and how it will deform.
+3. **Rig and animation.** The agent builds the rig and shows its motion.
+4. **Direction.** You choose one composition in chat, with its camera and take length. The agent composes the take and shows it.
+
+The agent tells you its plan once per step in chat and carries on; nothing waits for a signature or an approval. Say what you think at any time, in chat or as a comment in [Review](/docs/review/), which shows the current result. If you would rather not pick a composition, say so: the agent takes its recommended one, and the record says you delegated the choice. When earlier work changes, the agent rebuilds the results that depend on it.
 
 ## Inputs and outputs
 
 | In | Out |
 | --- | --- |
-| A new or empty project folder | A project scaffold with pinned rig-c dependencies and a first Git commit |
-| The user's direction, interview answers and explicit delegations | A recorded interview and a plan for the user to sign |
-| Human acts made in Review | Approvals and feedback recorded by create's writers |
-| A project ready for its next action | `rig-create next p1 --json` reports the available next actions |
+| A painting and a new or empty project folder | A project with the painting registered, pinned rig-c dependencies, an `AGENTS.md` for your agent and a first Git commit |
+| The agent's plan for each step | Recorded step plans, which the agent may revise and propose again |
+| Your composition choice in chat | The option set you were shown, your pick and your exact words |
+| Checked output from Parts, Core and the composed take | One current result per kind: `outputs/parts/`, `outputs/rig/`, `outputs/motion/`, `outputs/direction/` |
+| Comments sent in Review | Comments recorded with the files you saw, and what the agent changed or why it kept the output |
+| A project at any step | `rig-create next p1 --json` reports the available next moves |
 
 ## Limits
 
 - **Create defines the project and its direction**: [Parts](/docs/parts/) cuts parts; [Core](/docs/core/) compiles and gates rigs.
-- **A fresh interview is incomplete**: `rig-create interview --check p1 --json` exits nonzero until the stage's requirements are met. Follow the available next actions through Review rather than editing records by hand.
-- **A sign-off does not move the stage**: `signoff` records the user's words and preserves existing answers and delegations.
+- **A fresh project is incomplete**: `rig-create interview --check p1 --json` exits nonzero while data is missing. Follow `next` rather than editing `project.json` by hand.
+- **A sign-off is optional**: `signoff` records a person's words when they want to give them. No step waits for one, and it does not move the project.
+- **Review takes comments, not decisions**: composition and other choices are made in chat, and the agent records your exact words.
 - **Not in 1.0 yet: a 2.5D head turn.** The post interview can ask for one, but the direction format has no depth or turn fields, so nothing produces it yet.
 
 ## Go deeper
 
-- [Install and start](https://github.com/rig-c/create#install-and-start)
-- [Recording approvals](https://github.com/rig-c/create#recording-approvals)
-- [docs/PROJECT.md](https://github.com/rig-c/create/blob/main/docs/PROJECT.md) — project folder, stages, sign-offs, plan and versions
-- [docs/INTERVIEW.md](https://github.com/rig-c/create/blob/main/docs/INTERVIEW.md) — user steps, answer states, post-production and feedback
-- [docs/CHECKS.md](https://github.com/rig-c/create/blob/main/docs/CHECKS.md) — interview refusal codes and how to clear them
+- [Install and start](https://github.com/rig-c/create#install-and-start) · [The four steps](https://github.com/rig-c/create#the-four-steps) · [Commands](https://github.com/rig-c/create#commands)
+- [docs/INTERVIEW.md](https://github.com/rig-c/create/blob/main/docs/INTERVIEW.md) — step plans, the composition choice and how your words are recorded
+- [docs/LIVE-REVIEW.md](https://github.com/rig-c/create/blob/main/docs/LIVE-REVIEW.md) — showing the current result in Review and closing comments
+- [docs/PROJECT.md](https://github.com/rig-c/create/blob/main/docs/PROJECT.md) — project folder, stages, pausing, history
+- [docs/CHECKS.md](https://github.com/rig-c/create/blob/main/docs/CHECKS.md) — refusal codes and how to clear them
 - [npm](https://www.npmjs.com/package/@rig-c/create) · [Licence](https://github.com/rig-c/create/blob/main/LICENSE)
 
 <!-- SOURCES (not published)

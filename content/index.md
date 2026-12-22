@@ -29,7 +29,7 @@ One character painting goes in; a rigged, animated 2D character that plays in th
   <figcaption><span class="media-kind">Recorded video</span> rig-c's mascot — the trailer's painting, built by <code>@rig-c/parts</code> 1.12.0 into 23 parts, a rig and an idle, then the film rig's performance compiled and rendered by <code>rig-c</code> 2.47.1; the labels, the glide and the dissolves are this film's; the placement and the motion are the rig's. From <a href="https://github.com/rig-c/trailer">rig-c/trailer</a>.</figcaption>
 </figure>
 
-1. **[Create](/docs/create/)** starts the project: it interviews you, and you sign the plan before any rigging.
+1. **[Create](/docs/create/)** starts the project from your painting: your agent tells you its plan once per step, and you choose the composition in chat.
 2. **[Parts](/docs/parts/)** merges the painting's two See-through layer sets into rig-space parts, then drafts bones, weighted meshes, physics and a looping idle. Given per-part depth maps from a model you run, it also builds a [depth-driven turn](https://github.com/rig-c/parts/blob/main/docs/DEPTH.md): a head that reads as having volume when its dials move.
 3. **[Pose](/docs/pose/)** cleans a recorded body-18 pose sequence and retargets it onto the rig as an animation.
 4. **[Core](/docs/core/)** compiles the rig and motion specs and gates them by named assertions — nothing is written unless every one passes.
@@ -42,7 +42,7 @@ Try the CPU-only, no-Python path from prepared example layers: **[Getting starte
 
 | Package | Latest | Install | What it does |
 | --- | --- | --- | --- |
-| [**@rig-c/create**](/docs/create/) | `{{version:create}}` | `bunx rig-create init p1` | Starts the project: interviews you and records the plan you sign and every decision after it. |
+| [**@rig-c/create**](/docs/create/) | `{{version:create}}` | `bunx rig-create init p1` | Starts the project from one painting and keeps its record: the agent's plan for each step, your choices in chat and the current result. |
 | [**@rig-c/parts**](/docs/parts/) | `{{version:parts}}` | `npm i -D @rig-c/parts` | Assembles one character painting's decomposed See-through layers into rig-ready parts, then authors weighted meshes, bone chains, physics, and a looping idle over them. |
 | [**@rig-c/pose**](/docs/pose/) | `{{version:pose}}` | `npm i -D @rig-c/pose` | Cleans and retargets a body-18 pose sequence (from video, dataset, or hand-placed points) onto a rig that rig-c built, gated before keys are written. |
 | [**@rig-c/core**](/docs/core/) | `{{version:core}}` | `npm i -D @rig-c/core` | The rig compiler: a rig spec and a motion spec in, Spine 4.3 skeleton data (`skeleton.json` + `.atlas`) and `skeleton.model.json` out — gated by named assertions before a byte is written (36 under the default `--profile spine`, all 50 under the opt-in `--profile rig-play`). |
