@@ -74,11 +74,12 @@ The idle then goes on: [Pose](/docs/pose/) gives the same rig a recorded motion,
 
 ## How it works
 
-1. **Inputs.** `inputs` cuts the two images See-through is fed: the painting on a white square, and a square crop around the head.
-2. **Layers.** You run See-through by any route — a hosted demo, the upstream CLI, or ComfyUI. rig-parts reads its `.psd` or the ComfyUI wrapper form; an artist's own layered PSD works too, with no See-through step.
-3. **Assemble.** The two runs merge into rig-space parts; uncovered holes are listed and the error map shows them.
+1. **Inputs.** `painting` checks the painting against its body joints before any layer run. `inputs` cuts the two images See-through is fed: the painting on a white square, and a square crop around the head.
+2. **Layers.** You run See-through by any route — a hosted demo, the upstream CLI, or ComfyUI. rig-parts reads its `.psd` or the ComfyUI wrapper form; an artist's own layered PSD works too, with no See-through step, and `layers --template` writes an empty one with the layer names the rig reads.
+3. **Assemble.** The two runs merge into rig-space parts; uncovered holes are listed and the error map shows them. `check-parts` verifies the assembled files, and `rig-review parts` shows a person every part before anything is rigged.
 4. **Propose.** Bones, meshes, regions and an idle are drafted with an overlay to correct against. It is a draft, not a step of `build`: you copy its sections into `config.json`, and LINT lines flag what still looks wrong.
 5. **Build.** Assemble, rig and check in one process; compiling, gating and packing are rig-c's.
+6. **Revise.** `remesh` refits one part's mesh, and `retune` replaces the constraints and the idle, on a rig that already passed. Both write a new revision and leave the input as it was.
 
 **Key terms.** *See-through layers* — the painting's decomposition, one run on the full figure and one on the head. *Parts* — the merged, measured pieces in rig space (`parts.json`). *Proposal* — the drafted bones, meshes, regions and motion, to be corrected. *Config* — `config.json`, the character's part plan, head box, bones and idle; unknown or missing fields are refused by name. *FAIL line* — a refusal that names a rule and ends with `(see rig-parts guide <RULE>)`.
 
@@ -127,18 +128,18 @@ The published package declares [Bun](https://bun.sh) 1.4.0 or later; `@rig-c/cor
 | In | Out |
 | --- | --- |
 | One character painting (`painting.png`) | `check/build/skeleton.json`, `skeleton.atlas`, `skeleton.png` — Spine 4.3 data and one packed page |
-| Two See-through layer sets (`full`, `head`), as the ComfyUI wrapper form or a `.psd` | `parts/*.png`, `parts.json`, the recomposite and its error map |
-| A character config (`config.json`) | `rig/rig.json`, `rig/motion.json` in rig-c's spec |
+| Two See-through layer sets (`full`, `head`), as the ComfyUI wrapper form or a `.psd`; or one layered PSD of your own | `check/build/skeleton.model.json` — the compiled model [Play](/docs/play/) loads |
+| A character config (`config.json`) | `parts/*.png`, `parts.json`, the recomposite and its error map; `rig/rig.json` and `rig/motion.json` in rig-c's spec |
 | Optional body-18 keypoints for `propose --keypoints` | `check/`: both gate files, the idle's frames, `contact.png`, `check.json`; with `--loop`, the idle as APNG and GIF |
 
 ## Limits
 
-From the [2.0.3 README](https://github.com/rig-c/parts/blob/180dd54d525faa7c4556e024036e5afbc95b0563/README.md#what-it-does-not-do), [authoring contract](https://github.com/rig-c/parts/blob/180dd54d525faa7c4556e024036e5afbc95b0563/docs/AUTHORING.md) and [depth feature page](https://github.com/rig-c/parts/blob/main/docs/DEPTH.md):
+From the [README](https://github.com/rig-c/parts#what-it-does-not-do), [authoring contract](https://github.com/rig-c/parts/blob/main/docs/AUTHORING.md) and [depth feature page](https://github.com/rig-c/parts/blob/main/docs/DEPTH.md), read at 2.81.1:
 
 - **Legacy turns use one ordering depth per layer.** A layer that crosses another can look right in the still and wrong in motion. The opt-in depth-sheet producer samples a surface per pixel instead; it does not turn the layer stack into unrestricted 3D geometry or supply unseen artwork. An authored weighted mesh becomes a depth-sampled surface only when `turn.roles` declares it one.
 - **A single drawing has a turn range.** The default rated band is ±15° yaw and ±12° pitch. Going beyond it requires a declared alternate face drawing; depth samples alone do not draw the hidden side.
 - **Depth is estimated elsewhere.** `depth-prepare` and `depth-apply` carry no model; the author runs the depth estimation and declares each part's median and relief. The report measures the sheet it wrote, not the shape's quality.
-- **No expression or lip-sync, and no jiggle.** The mouth is one layer; nothing here proposes, keys or judges a soft region.
+- **No expression axis, no lip-sync from audio, and no jiggle of its own.** The base rig's mouth is one layer. Mouth shapes and outfits exist as alternate sets: extra drawings you supply and declare (`assemble.alternates`), which the player switches by name. Expressions and soft regions can be [built on the rig it writes](https://github.com/rig-c/parts#what-can-be-built-on-top), but nothing here drafts or judges them.
 - **Occluded pixels are See-through's synthesis**, not the artist's.
 - **No success rate is claimed** — ten characters measured stage by stage is an existence proof, not a rate.
 - **No WebP**: `loop` writes GIF and APNG.
@@ -156,6 +157,7 @@ From the [2.0.3 README](https://github.com/rig-c/parts/blob/180dd54d525faa7c4556
 - Character 1's own files: [its folder in rig-c/examples](https://github.com/rig-c/examples/tree/c239b09328ca7364361b9761fac817502c09ede0/family/roa)
 
 <!-- SOURCES (not published)
+- making order, inputs and outputs rows, limits baseline and alternate sets (2026-12-23): @rig-c/parts 2.81.1 (origin/main 0dc9466) — README "The loop, for an agent", Commands (painting, layers, check-parts, remesh, retune), "What it takes in", "What it gives out" (skeleton.model.json is the file Play loads), "What it does not do", "What can be built on top"; docs/AUTHORING.md "For artists: your own layered file" (layers --template), "check-parts", command reference rows for painting / remesh / retune, REMESH_OUT_FRESH (a revision is a new directory, never written over the input); rig-c/review docs/PARTS_VIEW.md (rig-review parts, before any rig is built). Supersedes the 2.0.3 pin for the Limits section only; the depth section keeps its own line below.
 - install requirements: npm view @rig-c/parts@2.0.3 engines dependencies and package.json at gitHead 180dd54d525faa7c4556e024036e5afbc95b0563 (2026-11-01): bun >=1.4.0, @rig-c/core 3.0.0; media captions below retain their historical pins.
 - depth section and the three Limits bullets it touches (2026-11-01): @rig-c/parts 2.0.3 at 180dd54 — cli.ts usage for depth-prepare (--parts, --config, --out) and depth-apply (--parts, --manifest, --config, --rig-config, --out), run with --help (refused by USAGE naming exactly those flags) and on an assembled public demo example; src/depthworkflow.ts (gray 128 inputs, source-hashed rig-parts-depth-inputs/1 manifest, DEPTH_GROUP_BINDING on a part outside turn.roles, relocated config + depth-report.json); src/turn.ts DEFAULT_TURN_GRID_25D [13,16], TURN_GRID_MAX_TRIANGLES_PER_SLOT 2400, _TOTAL 4000, YAW_DIAL_BONE/PITCH_DIAL_BONE/BODY_YAW_DIAL_BONE, FACE_RATED_YAW_BAND 15 / PITCH 12, narrowing:false on derive and deform keys; docs/AUTHORING.md "Per-part provider maps (#897)", "Per-layer depth sheets (#773)" (authored weighted surface meshes #795, turn.body.roles #787), "Head roll before a declared turn" (RIG_TURN_HEAD_ROLL); docs/DEPTH.md (the feature page this section links; its side-by-side-review sentence is the owner's eye verdict recorded there, not a measured score); v2.0.0 release notes "Depth-driven rigging". No new playback measurement.
 - hero clip parts-explode.mp4 + poster: scripts/parts-explode.py (reads rig-c/examples@c239b09 family/roa/out/parts/*.png + parts.json via git show; assembled frames = parts.json x/y in list order, placement vs out/recomposite_rig.png mean abs diff 0.0134; grid layout and dissolves are illustration)
