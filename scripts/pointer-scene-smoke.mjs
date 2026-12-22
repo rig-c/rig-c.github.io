@@ -45,10 +45,31 @@ function poseDistance(a, b) {
   return { maxDelta, coordinates };
 }
 
-// Open a composed scene at desktop size, record browser issues and wait for its canvas.
-export async function openScene(browser, origin, { route, hook, label, readinessTimeout }) {
-  const desktop = { width: 1280, height: 800 };
-  const page = await browser.newPage({ viewport: desktop, serviceWorkers: 'block' });
+export const DESKTOP = { width: 1280, height: 800 };
+
+// One mouse position outside the stage and three inside it, at the current viewport size.
+export async function stagePoints(page, label) {
+  const viewport = page.viewportSize();
+  const box = await page.locator('#stage').boundingBox();
+  assert(box && box.width > 24 && box.height > 0, `${label} stage has no usable bounds`);
+  const outside = [[0, 0], [viewport.width - 1, 0], [0, viewport.height - 1], [viewport.width - 1, viewport.height - 1]]
+    .find(([x, y]) => x < box.x || x >= box.x + box.width || y < box.y || y >= box.y + box.height);
+  assert(outside, 'No viewport point outside the stage');
+  const top = Math.max(0, box.y);
+  const bottom = Math.min(viewport.height, box.y + box.height);
+  const y = Math.round((top + bottom) / 2);
+  const points = [['left', box.x + 8], ['centre', box.x + box.width / 2], ['right', box.x + box.width - 8]].map(([position, at]) => {
+    const x = Math.round(at);
+    assert(x > box.x && x < Math.min(viewport.width, box.x + box.width) && x >= 0 && y > top && y < bottom,
+      `${position} mouse point must be inside the visible stage`);
+    return { position, x, y };
+  });
+  return { outside, points };
+}
+
+// Open a composed scene, at desktop size by default, record browser issues and wait for its canvas.
+export async function openScene(browser, origin, { route, hook, label, readinessTimeout, viewport = DESKTOP }) {
+  const page = await browser.newPage({ viewport, serviceWorkers: 'block' });
   const counts = { requests: 0 };
   const issues = { pageErrors: [], consoleErrors: [], httpFailures: [], requestFailures: [], otherOrigins: [] };
   page.on('pageerror', (error) => issues.pageErrors.push(error.message));
@@ -73,20 +94,7 @@ export async function openScene(browser, origin, { route, hook, label, readiness
   assert(await canvas.evaluate((node, hook) => node === window[hook]?.canvas && node.width > 0 && node.height > 0, hook),
     'Expected the mounted take canvas with positive backing dimensions');
 
-  const box = await stage.boundingBox();
-  assert(box && box.width > 24 && box.height > 0, `${label} stage has no usable bounds`);
-  const outside = [[0, 0], [desktop.width - 1, 0], [0, desktop.height - 1], [desktop.width - 1, desktop.height - 1]]
-    .find(([x, y]) => x < box.x || x >= box.x + box.width || y < box.y || y >= box.y + box.height);
-  assert(outside, 'No desktop point outside the stage');
-  const top = Math.max(0, box.y);
-  const bottom = Math.min(desktop.height, box.y + box.height);
-  const y = Math.round((top + bottom) / 2);
-  const points = [['left', box.x + 8], ['centre', box.x + box.width / 2], ['right', box.x + box.width - 8]].map(([position, at]) => {
-    const x = Math.round(at);
-    assert(x > box.x && x < Math.min(desktop.width, box.x + box.width) && x >= 0 && y > top && y < bottom,
-      `${position} mouse point must be inside the visible stage`);
-    return { position, x, y };
-  });
+  const { outside, points } = await stagePoints(page, label);
   return { page, canvas, outside, points, issues, counts };
 }
 
