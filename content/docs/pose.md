@@ -127,23 +127,27 @@ The published package declares [Bun](https://bun.sh) 1.4.0 or later on `PATH`; `
 | A rig built with rig-c: the `rig/` directory with `rig.json` and `motion.json` | A motion spec (`--out`, e.g. `motion.json`) with the bone keys |
 | A map, `rig-pose-map/1` — which bones carry which joints | A JSON report, `rig-pose-report/1` (`--report`), and a gated build (`--build`) |
 | For `compare`: a reference and a render sequence on one time base | `compare.json` and a `compare.png` sheet, differences per body unit, worst first |
+| For `extract`: a compiled rig's `skeleton.model.json` and a map naming a bone origin or tip for each joint | A body-18 sequence read off one of the rig's own animations, ready for `clean` |
+| For `pelvis`: a sequence and its drawn frames as PNGs, or hand-written keys | The sequence with a pelvis-tilt track; a frame it cannot read is marked, not guessed |
+| For `cloth`: a built rig's skirt slots, or isolated skirt frames beside a sequence | A measured cloth track that `compare` can read |
 
 ## Depth, projection and feet
 
-The [1.2.1 reference](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c9e55a9fb36f4920/docs/REFERENCE.md) documents these opt-in paths. The recorded swing above did not use them.
+The [reference](https://github.com/rig-c/pose/blob/main/docs/REFERENCE.md), read at 1.7.0, documents these opt-in paths. The recorded swing above did not use them.
 
 - **Derived depth:** `rig-pose clean --depth walk|run` adds each limb segment's foreshortening ratio and a gait-derived sign. It estimates depth from 2D joint lengths and body orientation; it does not read which limb the picture draws in front at a crossing. A side-on frame can leave the sign undecided.
 - **Draw order:** `rig-pose retarget --draw-order depth` keys the legs' order from that depth, using the ankle for a walk and knee for a run. Ordering a forearm against the trunk also requires the rig's `layout.json` and an explicit map binding. The flag refuses a sequence without depth; it does not invent a target layer from a part's name.
 - **Foreshortening:** `--leg-scale <min,max>` scales mapped leg segments along their bones, and the trunk when its projected length changes, within declared bounds. This matches projected lengths; it does not rotate a 3D body.
 - **Feet:** `--plant-feet` adjusts the hip to hold support on one floor; `--stance <leg lengths>` can bring a nearby free foot onto it. Bounds can leave a residual that the report names. Separately, `--depth-scale <min,max>` scales foot bones uniformly about their ankles from derived depth; its walk sign assumes a camera above the feet and uses picture-y ankle lead. It cannot recover absolute camera distance or guarantee the correct scale order at every crossing.
+- **Shade:** `--depth-shade <k>` darkens a limb as it moves away, from the same derived depth. It is off by default and covers the mapped legs unless you name other chains.
 
-See [derived depth](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c9e55a9fb36f4920/docs/REFERENCE.md#derived-depth-clean---depth), [depth-based draw order](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c9e55a9fb36f4920/docs/REFERENCE.md#draw-order-from-depth---draw-order-depth) and [foreshortening and planted feet](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c9e55a9fb36f4920/docs/REFERENCE.md#the-legs-foreshortening-and-planted-feet) for the contracts and refusal codes.
+See [derived depth](https://github.com/rig-c/pose/blob/main/docs/REFERENCE.md#derived-depth-clean---depth), [depth-based draw order](https://github.com/rig-c/pose/blob/main/docs/REFERENCE.md#draw-order-from-depth---draw-order-depth) and [foreshortening and planted feet](https://github.com/rig-c/pose/blob/main/docs/REFERENCE.md#the-legs-foreshortening-and-planted-feet) for the contracts and refusal codes.
 
 ## Limits
 
-- **1.x has a CLI contract**, not the old 0.x prototype status. The supported surface is `rig-pose`; the package exports no importable API.
+- **The supported surface is the `rig-pose` command.** 1.x keeps what [What 1.x promises](https://github.com/rig-c/pose/blob/main/RELEASING.md#what-1x-promises) lists; the package exports no importable API.
 - **The input is joint positions**, not video. Pose extraction and camera fitting from pixels happen outside the shipped CLI; without a declared camera, the picture is read as a fixed camera.
-- **It remains a 2D retarget.** Depth signs and draw-order keys are constrained inferences. Large turns and intense motion on a designed character can need replacement drawings declared in the map; a green structural gate does not supply missing art.
+- **It remains a 2D retarget.** A designed character takes mild motion such as a walk, an idle or a gesture, with a replacement drawing where a frame reads wrong. A run or a dance needs replacement drawings on every frame that calls for one, declared in the map; a green structural gate does not supply missing art. A mannequin or a super-deformed figure takes the full motion. The README's [Choosing the approach](https://github.com/rig-c/pose#choosing-the-approach) gives the measured reasons.
 - **No eyelid, mouth or finger keys.** Body-18 has no hand points; head yaw/pitch inference does not provide expressions or lip-sync.
 
 ## Go deeper
@@ -156,7 +160,8 @@ See [derived depth](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c
 - [What it does not do](https://github.com/rig-c/pose#what-it-does-not-do)
 - [npm](https://www.npmjs.com/package/@rig-c/pose) · [CHANGELOG](https://github.com/rig-c/pose/blob/main/CHANGELOG.md)
 <!-- SOURCES (not published)
-- depth/projection/feet and limits baseline: npm @rig-c/pose@1.2.1 README and package.json; docs/REFERENCE.md read at npm gitHead 35d4d140fa45410051117251c9e55a9fb36f4920 (not shipped in npm tarball): Derived depth, Draw order incl forearm layout, The legs incl depth-scale, What it does not do. The reference still carries old blanket wording about front/back; scoped flag contracts establish the available paths.
+- extract / pelvis / cloth rows, --depth-shade, limits (2026-12-23): @rig-c/pose 1.7.0 (origin/main 7d2958c) — README "Commands", "Choosing the approach", "What it does not do", "Requirements"; docs/REFERENCE.md "Extract from a compiled rig", "The pelvis track", "Measuring a cloth track", "Derived depth" (Shaded paragraph: off unless given, mapped leg chains by default); RELEASING.md "What 1.x promises"; CHANGELOG 1.3.0 #450.
+- depth/projection/feet baseline, re-read at 1.7.0 on 2026-12-23 (the options described are unchanged; links now follow main): npm @rig-c/pose@1.2.1 README and package.json; docs/REFERENCE.md read at npm gitHead 35d4d140fa45410051117251c9e55a9fb36f4920 (not shipped in npm tarball): Derived depth, Draw order incl forearm layout, The legs incl depth-scale, What it does not do. The reference still carries old blanket wording about front/back; scoped flag contracts establish the available paths.
 - install requirements: npm view @rig-c/pose@1.5.3 engines dependencies and package.json at a6a665c121db0a2d3de8ddd459d111eb179fc893 (2026-10-30): bun >=1.4.0, @rig-c/core ^2.60.0.
 - gait issue recheck (2026-10-30): pose#444 and #446 CLOSED completed; #445 CLOSED not_planned. CHANGELOG at a6a665c121db0a2d3de8ddd459d111eb179fc893, 1.3.0: authored arm swing #448 and --depth-shade #450. Obsolete open-work bullet removed; no claim that declined work shipped.
 - reproducible swing inputs (#49): assets/rigs/character-1-swing/keypoints.json (sha256 76b3152592362524921dc44843b04b525bc98ef6d873a579fca7d5a83318e3fd) and map.json (sha256 cf27eef4c4fa173249807f68e3531e670eaf4a6f0caeb663c0eda039d1e1cbfb) are the original hand-placed inputs; scripts/pendulum.py with no arguments runs the shipped preset, clean, retarget and a byte-identical model comparison in a new isolated workspace, never overwriting model/art. It fetches only rig.json/motion.json from https://github.com/rig-c/examples/tree/c239b09328ca7364361b9761fac817502c09ede0/family/roa/out/rig; uses the committed unchanged PNGs; pins Bun 1.4.2, @rig-c/pose 0.35.0, rig-c 2.61.0 and @esotericsoftware/spine-core 4.3.13 with an embedded frozen lock and fresh cache. It preserves the recorded out/rig and swing-build sibling layout: --copy-images emits skeleton.images as ../swing-build/, and spine.sha256 hashes the exact serialized skeleton.json bytes, including that output-relative metadata. Positional keypoints/out generation retains its old defaults.
@@ -173,7 +178,7 @@ See [derived depth](https://github.com/rig-c/pose/blob/35d4d140fa45410051117251c
 Read at release commit 6ddcdb8 ("release: v0.33.0"); origin/main is 4 commits ahead (88bc69e).
 - published version 0.33.0 — `npm view @rig-c/pose version`; package.json "version": "0.33.0" @6ddcdb8
 - puts motion from a pose onto a rig; joint positions from video, dataset, or by hand; body-18 to bone keys in rig-c's motion format; checked before anything is written — README.md:3
-- 0.x is the prototype; format, command, output can change until 1.0 — README.md:5
+- (historical, no longer on the page) 0.x is the prototype; format, command, output can change until 1.0 — README.md:5
 - toolchain roles core/parts/play/pose — README.md:7
 - CLI name rig-pose; Bun >=1.2; dependency rig-c — package.json "bin", "engines", "dependencies"; README.md:505
 - does not extract poses from video; input is joint positions — README.md:523
