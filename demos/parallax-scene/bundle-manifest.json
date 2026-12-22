@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "sha256": "3c387b3172393fe2f2ce4291609ab89317771cd15f10a2d7fd21d45cc56aabdd",
+  "files": [
+    {
+      "path": "THIRD_PARTY_LICENSES.txt",
+      "bytes": 1157,
+      "sha256": "3e6d25e107c59c2b1a031f8fed10b45bf8e6f00906acc63cb93639e07c3720ed"
+    },
+    {
+      "path": "parallax-scene-report.json",
+      "bytes": 2201,
+      "sha256": "d02f6926d79147df35cbfcb09422687210fdf4208f0461e5d22e00614eca075c"
+    },
+    {
+      "path": "parallax-scene.atlas",
+      "bytes": 1930,
+      "sha256": "d0b9c02bd6d68cc4281a784ff8026f6273ebfb66e7eeba9655c8e7f0bcccd443"
+    },
+    {
+      "path": "parallax-scene.model.json",
+      "bytes": 2971827,
+      "sha256": "fe6ad47785cbaa1c58642f7ec870bc6d8a6c66f3c940d60021c792f70b7f053c"
+    },
+    {
+      "path": "parallax-scene.spine.json",
+      "bytes": 2181255,
+      "sha256": "88d3c64962eb69e3cc4e2f90e268872903c75853ab263dc1b5d9935f5f64a3d5"
+    },
+    {
+      "path": "runtime.js",
+      "bytes": 395077,
+      "sha256": "b4eb2c21d6db6d0db5bca8d1b20c29eea8788c10f03fca0263a52c076e81445f"
+    },
+    {
+      "path": "skeleton.png",
+      "bytes": 3746279,
+      "sha256": "6f24378b4a735ed831e2ea4ba42019d4d2924d33bd5b38dbf634c19e91fe69ce"
+    },
+    {
+      "path": "skeleton2.png",
+      "bytes": 2921545,
+      "sha256": "4423b76e0f2a51217c6ca70b3cf74dfe19bf498c12840afb3f735d606dd968f5"
+    }
+  ]
+}

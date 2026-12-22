@@ -15,7 +15,7 @@
   {
    "name": "background",
    "image": "inputs/background-source.png",
-   "provenance": "observed",
+   "provenance": "generated",
    "note": null,
    "at": [
     -88,
@@ -34,7 +34,7 @@
   {
    "name": "tables",
    "image": "inputs/foreground-source.png",
-   "provenance": "observed",
+   "provenance": "generated",
    "note": null,
    "at": [
     -88,
