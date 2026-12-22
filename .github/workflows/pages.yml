@@ -71,7 +71,18 @@ jobs:
         timeout-minutes: 3
         env:
           PLAYWRIGHT_SKIP_BROWSER_GC: '1'
-        run: bunx --no-install playwright install --with-deps chromium
+        # The runner image already has every library Chromium links; apt adds fallback fonts.
+        # Its mirror sometimes serves ~100 kB/s, so that half is bounded and not fatal: the
+        # browser smokes below are the check that Chromium runs. `timeout` runs as root because
+        # it must be able to kill apt. Worst case 65 + 2 x 50 = 165 s, inside the step limit.
+        run: |
+          sudo env "PATH=$PATH" timeout -k 5 60 bunx --no-install playwright install-deps chromium ||
+            echo "::warning::System packages for Chromium were not fully installed (exit $?); continuing with the runner image's own."
+          for attempt in 1 2; do
+            timeout -k 5 45 bunx --no-install playwright install chromium && exit 0
+            echo "::warning::Chromium download attempt $attempt of 2 failed or timed out."
+          done
+          exit 1
       - name: Target rigboy markup and evidence workflow contracts
         run: bun test src/rigboy.test.ts src/workflow.test.ts
       - name: Test resolver, layout, complete artifact and deployment decisions
