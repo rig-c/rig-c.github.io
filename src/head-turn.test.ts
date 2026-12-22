@@ -11,7 +11,6 @@ import {
   HEAD_TURN_PACKAGE_MANIFEST_REL,
   HEAD_TURN_PAGE_README_REL,
   HEAD_TURN_PATH,
-  HEAD_TURN_PROTOTYPE_INDEX_REL,
   HEAD_TURN_README_REL,
   REQUIRED_PUBLISHED_PACKAGES,
   REQUIRED_README_TOKENS,
@@ -42,21 +41,18 @@ const VALID_PACKAGES = REQUIRED_PUBLISHED_PACKAGES.map((name) => ({
 
 function writeValidFixture(rootDir: string): void {
   const bundleDir = path.join(rootDir, 'demos/head-turn/bundle');
-  const protoDir = path.join(rootDir, 'demos/head-turn/prototype');
   fs.mkdirSync(bundleDir, { recursive: true });
-  fs.mkdirSync(protoDir, { recursive: true });
 
   const appJs = `// HEAD_SPRING_OMEGA0 = 20\nimport { PixiRig, WebGLRenderer, loadModel, readModel } from "./runtime.js";\n`;
   const readmeMd = `# Head turn\n${REQUIRED_README_TOKENS.join('\n')}\n`;
   const licenses = 'MIT License\n';
-  const indexHtml = `<!doctype html><html><head><base href="./bundle/"><link rel="stylesheet" href="../site-ui.css"><script src="../site-ui.js" defer></script></head><body><p>Depth-driven 2.5D head and body turn</p><a id="curvature-link" href="../curvature/">Curvature check</a><button id="controls-toggle" type="button" aria-controls="head-turn-controls" aria-expanded="false">Controls</button><section id="head-turn-controls"><button id="mode-pointer" type="button" data-mode="pointer" aria-pressed="true">Pointer</button><button id="mode-clip" type="button" data-mode="clip" aria-pressed="false">Pose clip</button><a href="../prototype/">Prototype</a><a href="./THIRD_PARTY_LICENSES.txt">Licences</a></section></body></html>`;
+  const indexHtml = `<!doctype html><html><head><base href="./bundle/"><link rel="stylesheet" href="../site-ui.css"><script src="../site-ui.js" defer></script></head><body><p>Depth-driven 2.5D head and body turn</p><a id="curvature-link" href="../curvature/">Curvature check</a><button id="controls-toggle" type="button" aria-controls="head-turn-controls" aria-expanded="false">Controls</button><section id="head-turn-controls"><button id="mode-pointer" type="button" data-mode="pointer" aria-pressed="true">Pointer</button><button id="mode-clip" type="button" data-mode="clip" aria-pressed="false">Pose clip</button><a href="./THIRD_PARTY_LICENSES.txt">Licences</a></section></body></html>`;
 
   fs.writeFileSync(path.join(rootDir, HEAD_TURN_APP_REL), appJs);
   fs.writeFileSync(path.join(rootDir, HEAD_TURN_README_REL), readmeMd);
   fs.writeFileSync(path.join(rootDir, HEAD_TURN_PAGE_README_REL), readmeMd);
   fs.writeFileSync(path.join(rootDir, 'demos/head-turn/bundle/THIRD_PARTY_LICENSES.txt'), licenses);
   fs.writeFileSync(path.join(rootDir, HEAD_TURN_INDEX_REL), indexHtml);
-  fs.writeFileSync(path.join(rootDir, HEAD_TURN_PROTOTYPE_INDEX_REL), '<!doctype html><html></html>');
 
   const manifest = artifactManifest(bundleDir);
   fs.writeFileSync(path.join(rootDir, HEAD_TURN_MANIFEST_REL), `${JSON.stringify(manifest, null, 2)}\n`);
@@ -76,10 +72,6 @@ describe('verifyHeadTurnDemo & verifyHeadTurnBundle', () => {
   test('committed demos/head-turn bundle passes integrity, package provenance, dial range, and no-2d-spin verification', () => {
     verifyHeadTurnBundle(ROOT_DIR);
     expect(verifyHeadTurnDemo(ROOT_DIR)).toEqual([]);
-
-    // Preserved prototype gzip header check
-    const gzip = readFileSync(join(ROOT_DIR, HEAD_TURN_PATH, 'prototype/scene.bin.gz'));
-    expect([...gzip.subarray(0, 2)]).toEqual([31, 139]);
 
     // Bar 1: Published package versions and integrities
     const pkgManifest = JSON.parse(

@@ -2,8 +2,6 @@
 
 This demo runs a compiled 2.5D character rig (`skeleton.model.json` + `skeleton.png`) built from a single front-facing character painting (`look.png`) and its confirmed grayscale depth atlas (`depth.jpg`) using only the published `@rig-c/{parts,pose,play,pixi}` and `rig-c` npm packages.
 
-The earlier 224k-triangle standalone PixiJS mesh prototype is preserved side-by-side at [`/demos/head-turn/prototype/`](./prototype/) for direct visual comparison.
-
 ---
 
 ## Published package stack
