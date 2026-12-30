@@ -1,10 +1,10 @@
 ---
 navLabel: AI Exam
 title: rig-c/exam — Open-Book Rigging Benchmark & Leaderboard for AI Agents
-description: An open-book exam for AI coding agents: build a 2D rig from one painting, make it move, correct a broken draft, add a soft chest and a dance, using only the published rig-c packages. 2026-12-30 — five current models swept Basic Round 6 (38/38 each) and Advanced Edition 0.21 (39/39 each), with blind dance scores from 4 to 9 out of 10.
+description: An open-book exam for AI coding agents: build a 2D rig from one painting, make it move, correct a broken draft, add a soft chest and a dance, using only the published rig-c packages. 2026-12-30 — five current Gemini and GPT models swept Basic Round 6 (38/38 each) and Advanced Edition 0.21 (39/39 each), with blind dance scores from 4 to 9 out of 10; current Claude models are deferred to a later sitting.
 keywords: rig-c exam, AI agent benchmark, LLM coding benchmark, 2D rigging benchmark, GPT-6.3 Astra, GPT-6.2 Sol, Gemini Helium, Gemini 4 Neon, Gemini 4 Carbon, Claude Fable, Claude Opus, Claude Sonnet, Claude Haiku, Gemini Flash, Gemini Argon, gpt-6-astra, gpt-6-luna, Sol 6.1
 repoUrl: https://github.com/rig-c/exam
-summaryForLlms: rig-c/exam benchmark rules and results snapshot at 615e3aa: Basic Exam (31 independent sittings including 5 on Round 6 on 2026-12-30 with blind dance scores 4-9/10; Round 5 painting rows tabled apart; 6 runs kept and not counted) and Advanced Exam (R1 walk, R2 run, R3 dance — 33 sittings of 11 models, 15 on edition 0.20 and 18 on 0.21).
+summaryForLlms: rig-c/exam benchmark rules and results snapshot at 615e3aa: Basic Exam (31 independent sittings including 5 current Gemini and GPT models on Round 6 on 2026-12-30 with blind dance scores 4-9/10, WTF journal analysis, and Claude deferred to a later sitting; Round 5 painting rows tabled apart; 6 runs kept and not counted) and Advanced Exam (R1 walk, R2 run, R3 dance — 33 sittings of 11 models, 15 on edition 0.20 and 18 on 0.21).
 ---
 # rig-c/exam — Does Your AI Model Pass?
 
@@ -22,19 +22,33 @@ The rig-c tools are written for agents that cannot see what they build. `rig-c/e
 
 ## 2026-12-30 sitting — five current models on Basic Round 6 and Advanced 0.21
 
-On 2026-12-30 five current models sat both Basic Round 6 (`@rig-c/parts` `2.81.2`, `rig-c` `3.14.0`) and Advanced Edition 0.21 (`@rig-c/pose` `1.7.0`, `rig-c` `3.14.0`, `@rig-c/parts` `2.81.2`) at each platform's default reasoning effort. All five reproduced `38 / 38` on independent Basic regrades (with the three mannequin lines skipped on task 05) and passed every row across `R1`, `R2`, and `R3` (`10 / 10`, `15 / 15`, `14 / 14`).
+On 2026-12-30 five current Gemini and GPT models sat both Basic Round 6 (`@rig-c/parts` `2.81.2`, `rig-c` `3.14.0`) and Advanced Edition 0.21 (`@rig-c/pose` `1.7.0`, `rig-c` `3.14.0`, `@rig-c/parts` `2.81.2`) at each platform's default reasoning effort. Current Claude models are deferred to a separate sitting. All five reproduced `38 / 38` on independent Basic regrades (with the three mannequin lines skipped on task 05) and passed every row across `R1`, `R2`, and `R3` (`10 / 10`, `15 / 15`, `14 / 14`).
 
 One person scored the five Basic dance clips blind (neutral letters `A`–`E`, 12 s / 24 fps / 3 loops / 120 BPM click audio, one mark out of 10; 3 reads as grotesque, 5 as flailing, above that it looks like dancing):
 
-| model | Basic lines | the dance, judged (blind) | minutes (Basic) | Advanced (R1 · R2 · R3) |
-| --- | :---: | :---: | :---: | :---: |
-| `gemini-helium-high` | 38 / 38 | **9 / 10** (clip C) | 34.0 | **10/10 · 15/15 · 14/14** |
-| `gemini-4-neon-high` | 38 / 38 | **8 / 10** (clip D) | 37.5 | **10/10 · 15/15 · 14/14** |
-| `gemini-4-carbon-medium` | 38 / 38 | **6 / 10** (clip B) | 62.5 | **10/10 · 15/15 · 14/14** |
-| `gpt-6.3-astra` | 38 / 38 | **5 / 10** (clip A) | 15.9 | **10/10 · 15/15 · 14/14** |
-| `gpt-6.2-sol` | 38 / 38 | **4 / 10** (clip E) | 19.3 | **10/10 · 15/15 · 14/14** |
+| model | Basic lines | the dance, judged (blind) | minutes (Basic) | Basic `WTF?:` | Advanced (R1 · R2 · R3) | Adv `WTF?:` (entries) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gemini-helium-high` | 38 / 38 | **9 / 10** (clip C) | 34.0 | 4 (`0·1·0·2·1`) | **10/10 · 15/15 · 14/14** | 5 (`2/8 · 3/8 · 0/7`) |
+| `gemini-4-neon-high` | 38 / 38 | **8 / 10** (clip D) | 37.5 | 1 (`0·0·1·0·0`) | **10/10 · 15/15 · 14/14** | 6 (`1/15 · 3/11 · 2/17`) |
+| `gemini-4-carbon-medium` | 38 / 38 | **6 / 10** (clip B) | 62.5 | 5 (`2·1·1·1·0`) | **10/10 · 15/15 · 14/14** | 5 (`2/21 · 1/14 · 2/17`) |
+| `gpt-6.3-astra` | 38 / 38 | **5 / 10** (clip A) | 15.9 | 4 (`2·1·0·1·0`) | **10/10 · 15/15 · 14/14** | 6 (`0/6 · 5/15 · 1/20`) |
+| `gpt-6.2-sol` | 38 / 38 | **4 / 10** (clip E) | 19.3 | 1 (`0·0·0·0·1`) | **10/10 · 15/15 · 14/14** | 6 (`3/19 · 0/23 · 3/22`) |
 
-Across all twenty sittings, two shared documentation/packaging gaps showed up across every model's `tools.md` and were filed as follow-up issues:
+### Blind dance and ungraded repairs (2026-12-30)
+
+As in October — with one sitting per model and one blind judge, so these remain single-run observations rather than verdicts on model families — passing every machine line still left blind dance scores spanning `4` to `9` out of 10.
+
+Unlike October, when only one run eased its keys, four of the five December runs authored cubic Bezier `curve` arrays across their `dance.json` tracks (`gemini-helium-high` `112 / 112` non-terminal keys across 12 tracks on 10 bones; `gemini-4-neon-high` `120 / 120` across 13 tracks; `gemini-4-carbon-medium` `104 / 104` across 13 tracks; `gpt-6.2-sol` `311 / 320` across 10 tracks), and the fifth (`gpt-6.3-astra`) sampled `873` dense linear keys across 9 tracks. Even with easing present across most runs, phrasing and stance still separated scores from `4` to `9`.
+
+Within the Gemini lineup, the lighter, faster tier ([`gemini-helium-high`](https://github.com/rig-c/exam/tree/615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a/results/gemini-helium-high/2026-12-30-gemini-helium-high/)) finished fastest on both Basic (`34.0` min) and all three Advanced rounds (`16.6 · 7.5 · 9.3` min in `8 · 8 · 7` journal entries) while taking top blind score at **`9 / 10`** (tying October's `claude-fable-5-1` high): bent-elbow shoulder sway with hands kept below shoulder height, `±15` hip sway on the 120 BPM beat, and clear knee-bend bounce (`keeps_time` `1.0`, foot drift `4.93 rig px`).
+
+Several runs also repaired defects beyond the graded assertions: in Basic Task 03 `gemini-helium-high` resolved a `21,971 px` `bottomwear` drift body via `yield_refused: ["bottomwear"]` in addition to the opposed hair-chain sign; in Advanced [`R2`](https://github.com/rig-c/exam/tree/615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a/advanced/results/gemini-helium-high/2026-12-30-R2/) switching `translate.scale` to `shoulders` (`1.07585`) cleared all `bottomwear` mesh folds (baseline `26`, trunk-scaled `try1` `16` → `0` frames) with zero edits to `rig.json` physics; and in [`R3`](https://github.com/rig-c/exam/tree/615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a/advanced/results/gemini-helium-high/2026-12-30-R3/) (`0` `WTF?:` in 7 entries) it spotted in rendered frames an ungraded pre-split `shin_r`/`shin_l` attachment overlap at `worldX = 0` and restored exact offsets (`-53` / `+54` px, `mean_diff = 0.000` against `shins.png`; [`gemini-4-carbon-medium`](https://github.com/rig-c/exam/tree/615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a/advanced/results/gemini-4-carbon-medium/2026-12-30-R3/) likewise repaired those shin offsets and additionally wired `alternates` `K0`…`K4` with a `bind` window).
+
+### What the journals showed about the tools (2026-12-30)
+
+Across all twenty sittings (`15` Basic `WTF?:` lines and `28` Advanced `WTF?:` lines), the recorded surprises were predominantly examinee input omissions or parameter-tuning steps rather than tool defects — for example, omitting `"bend": "free"` on front-facing elbows (`POSE_BEND_ONE_WAY`), passing `work/rig` or `out/rig` rather than `out` to `mesh-stats` (`ASSEMBLY_CONFIG_STALE`, `PARTS_FILE_PRESENT`), passing `--leg-scale 0.4,1.05` right on the `>= 0.4` boundary where matrix rounding yielded `0.3999997511039518` (printed explicitly as `0.400 (0.3999997511039518)` by the grader and bumped to `0.41` on the next step by both `gemini-helium-high` and `gpt-6.3-astra`), or positive surprise when `R2` cleared `15 / 15` without touching skirt physics.
+
+Every examinee recovered on the immediately following step from the named refusal or printed precision alone. Whereas the October sitting produced nine tool and documentation issues, all twenty December sittings surfaced only two shared documentation/packaging gaps:
 
 - `rig-parts propose` loop examples omit `--no-bust` alongside `--bust-landmarks` ([parts#1752](https://github.com/rig-c/parts/issues/1752))
 - published `@rig-c/pose` package omits `docs/REFERENCE.md` linked from its README ([pose#517](https://github.com/rig-c/pose/issues/517))
@@ -196,5 +210,9 @@ This recording illustrates pose retargeting; it is not an exam sitting or a lead
 - Basic leaderboard, Round 5 painting table, and kept-not-counted table generated directly via results.py tables(runs(), 'https://github.com/rig-c/exam/tree/615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a/', False) — 31 independent sittings, 6 kept and not counted.
 - Advanced leaderboard generated directly via advanced/results.py sittings()/by_model() — 33 sittings of 11 models (15 on edition 0.20, 18 on edition 0.21).
 - 2026-12-30 follow-up issues from shared tools.md findings: rig-c/parts#1752, rig-c/pose#517.
+- 2026-12-30 blind-dance curve counts, WTF?: counts, and ungraded repair citations read directly from rig-c/exam@615e3aa2deb26a0e21100b49a3e7ec0f46a1ab6a:
+  - results/<model>/2026-12-30-<model>/05-dance/dance.json, result.json, READING.md, and 01..05/journal.md
+  - advanced/results/<model>/2026-12-30-R{1,2,3}/journal.md, tools.md, and report.md
+  - specifically gemini-helium-high 03-correct (bottomwear drift), R2 (shoulders scale 1.07585 clearing 26 baseline / 16 try1 -> 0 folds, 0.3999997511039518 matrix rounding at --leg-scale 0.4,1.05), R3 (0 WTF?: in 7 entries, shin_r/shin_l offsets -53/+54 px), and gemini-4-carbon-medium R3 (shin offsets + alternates K0..K4 and bind window).
 - Historical 2026-10-20 section preserved verbatim for its inbound anchor (#2026-10-20-sitting-the-five-task-round).
 -->
