@@ -36,7 +36,7 @@ One character painting goes in; a rigged, animated 2D character that plays in th
 5. **[Review](/docs/review/)** lets a person look at what an agent built and hand back feedback bound to a frame, bone or slot.
 6. **[Play](/docs/play/)** and the **[adapters](/docs/adapters/)** run the compiled model in a page, PixiJS, Phaser or Three.js, with no Spine runtime.
 
-Try the CPU-only, no-Python path from prepared example layers: **[Getting started](/docs/getting-started/)** pins a tested recipe through idle, wave, hello, cloth and browser playback. Its historical Apple M4 runs took 536–571 s for steps 1–10 including 9b/9c, with load average 20–95; the guide separates download/cache scope and its newer Linux reproduction. See what agents do with it on the **[Exam](/exam/)** (2026-12-30: [five current models, Basic & Advanced results](/exam/#2026-12-30-sitting-five-current-models-on-basic-round-6-and-advanced-021)), and rebuild the published rigs from **[Examples](/examples/)**.
+Try the CPU-only, no-Python path from prepared example layers: **[Getting started](/docs/getting-started/)** pins a tested recipe through idle, wave, hello, cloth and browser playback. Its historical Apple M4 runs took 536–571 s for steps 1–10 including 9b/9c, with load average 20–95; the guide separates download/cache scope and its newer Linux reproduction. See what agents do with it on the **[Exam](/exam/)** (2026-12-30: [five current Gemini & GPT models, Basic & Advanced results](/exam/#2026-12-30-sitting-five-current-models-on-basic-round-6-and-advanced-021)), and rebuild the published rigs from **[Examples](/examples/)**.
 
 ## The toolchain
 
