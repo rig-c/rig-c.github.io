@@ -160,6 +160,7 @@ The published package declares Bun 1.4.0 or later. The canonical npm package is 
 - [docs/AUTHORING.md](https://github.com/rig-c/core/blob/main/docs/AUTHORING.md) — the format guide; read it before writing a spec
 - [docs/RIGGING.md](https://github.com/rig-c/core/blob/main/docs/RIGGING.md) · [docs/MOTION.md](https://github.com/rig-c/core/blob/main/docs/MOTION.md) · [docs/FACE.md](https://github.com/rig-c/core/blob/main/docs/FACE.md) · [docs/INGEST.md](https://github.com/rig-c/core/blob/main/docs/INGEST.md) · [docs/PROMPTING.md](https://github.com/rig-c/core/blob/main/docs/PROMPTING.md)
 - [docs/BENCHMARK.md](https://github.com/rig-c/core/blob/main/docs/BENCHMARK.md) — why you can trust the output, and the 51 assertions with their profiles
+- [Runtime performance](/docs/performance/) — CPU stage timings for `RuntimePose` against `@esotericsoftware/spine-core` 4.3.13, plus same-frame PixiJS WebGL2 measurements.
 - [npm: @rig-c/core](https://www.npmjs.com/package/@rig-c/core) · [CHANGELOG.md](https://github.com/rig-c/core/blob/main/CHANGELOG.md)
 - Start here: [/docs/getting-started/](/docs/getting-started/)
 

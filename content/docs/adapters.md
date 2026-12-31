@@ -140,7 +140,7 @@ From the extracted repository, `bun run test:look` exercises the actual helper's
 
 ## Go deeper
 
-- [Measured runtime costs and unresolved results](/docs/performance/) — historical Play comparisons through the legacy Pixi adapter, with workload and device limits.
+- [Runtime performance](/docs/performance/) — same-frame PixiJS WebGL2 timings (`@rig-c/pixi` 0.3.0 vs `@esotericsoftware/spine-pixi-v8` 4.3.13), Core `RuntimePose` CPU timings, and historical `#62`/`#64` captures.
 - [README: Why this exists](https://github.com/rig-c/adapters#why-this-exists)
 - [README: What an adapter promises](https://github.com/rig-c/adapters#what-an-adapter-promises)
 - [packages/pixi README](https://github.com/rig-c/adapters/tree/main/packages/pixi#readme)
