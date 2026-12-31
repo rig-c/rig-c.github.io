@@ -114,7 +114,7 @@ From [REFERENCE.md §Status](https://github.com/rig-c/play/blob/main/docs/REFERE
 - **No per-slot changes from code** (attachment, colour) and no `scale` on load; scaling the root element is the caller's (MIGRATION.md §"No counterpart in 1.0.0").
 
 ## Go deeper
-- [Measured runtime costs and unresolved results](/docs/performance/) — historical package comparisons, with CPU, GPU and presentation boundaries.
+- [Runtime performance](/docs/performance/) — Core `RuntimePose` CPU timings, same-frame `@rig-c/pixi` 0.3.0 WebGL2 timings, and historical `#62`/`#64` Play comparisons with CPU, GPU and presentation boundaries.
 - [Install](https://github.com/rig-c/play#install) · [A minimal page](https://github.com/rig-c/play#a-minimal-page)
 - [Status](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#status)
 - [Attachment sets (`sets.json`)](https://github.com/rig-c/play/blob/main/docs/REFERENCE.md#attachment-sets-setsjson)
